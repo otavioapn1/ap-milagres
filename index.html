@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Maré Mansa | Apartamento por temporada em São Miguel dos Milagres</title>
+<meta name="description" content="Apartamento de 2 quartos para até 6 hóspedes em São Miguel dos Milagres, Alagoas. Reserva direta pelo WhatsApp, sem taxa de plataforma.">
+<meta name="theme-color" content="#0E4D64">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230E4D64'/%3E%3Ccircle cx='32' cy='34' r='13' fill='%23F26B5B'/%3E%3Crect x='0' y='34' width='64' height='30' fill='%230E4D64'/%3E%3Cpath d='M10 40q5.5-4 11 0t11 0 11 0 11 0' stroke='%236FD3D0' stroke-width='3.5' fill='none' stroke-linecap='round'/%3E%3Cpath d='M16 48q4-3 8 0t8 0 8 0 8 0' stroke='%23F7EBD3' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+
+<script>
+/* =====================================================================
+   CONFIGURAÇÃO — troque aqui os dados do seu anúncio
+   ===================================================================== */
+const CONFIG = {
+  nome: "Maré Mansa",                      // [SUBSTITUIR] nome do apartamento ou condomínio
+  whatsapp: "5582998390806",               // só números: 55 + DDD + número
+  airbnb:  "https://www.airbnb.com.br/",   // [SUBSTITUIR] link do seu anúncio no Airbnb
+  booking: "https://www.booking.com/",     // [SUBSTITUIR] link do seu anúncio no Booking
+  quartos: 2,
+  hospedes: 6,                             // capacidade máxima (atualiza a página toda)
+  condominio: "Milagres Beach Residence",
+  distanciaPraia: "Pé na areia",
+  // Vídeo de fundo do topo (arquivo na pasta "midia"). "imagemTopo" aparece enquanto o vídeo carrega
+  // e para quem prefere menos movimento. Vídeo atual: Mixkit (licença gratuita, uso comercial permitido).
+  videoTopo: "midia/mar.mp4",
+  imagemTopo: "midia/mar-poster.jpg",
+  // Localização do condomínio (plus code PJMM+QX, informado no anúncio de lançamento).
+  // [CONFIRMAR] Para ajustar o pino: no Google Maps, clique com o botão direito no prédio e copie as coordenadas.
+  latitude: -9.2655625,
+  longitude: -35.3650625,
+  email: "",                               // ex.: "contato@seudominio.com.br", ou "" para esconder
+  instagram: "",                           // [SUBSTITUIR] ex.: "maremansa.milagres" (sem @), ou "" para esconder
+
+  // Selo em destaque no topo. Para esconder, mude "ativo" para false.
+  destaqueTopo: {
+    ativo: true,
+    texto: "Pacote de Natal e Réveillon disponível",
+    textoCurto: "Pacote Natal e Réveillon",   // versão usada no celular, para caber em uma linha
+    acao: "Consultar",
+    mensagem: "Olá! Tenho interesse no pacote de Natal e Réveillon no apartamento em São Miguel dos Milagres. Poderia me passar as datas e valores?"
+  },
+
+  // Mensagem do botão "Reservar" e do botão flutuante
+  mensagemPadrao: "Olá! Vi o site do apartamento em São Miguel dos Milagres e gostaria de mais informações.",
+
+  // Fotos da galeria (6 a 10). Coloque os arquivos na mesma pasta do site e
+  // preencha "src". Enquanto "src" estiver vazio, aparece uma ilustração de exemplo.
+  fotos: [
+    { src: "midia/apto/varanda-lounge.jpg",  legenda: "Varanda" },
+    { src: "midia/apto/sala.jpg",            legenda: "Sala de estar" },
+    { src: "midia/apto/varanda-mesa.jpg",    legenda: "Mesa na varanda" },
+    { src: "midia/apto/cozinha.jpg",         legenda: "Cozinha equipada" },
+    { src: "midia/apto/quarto-1.jpg",        legenda: "Quarto de casal" },
+    { src: "midia/apto/quarto-2.jpg",        legenda: "Segundo quarto" },
+    { src: "midia/apto/quarto-2b.jpg",       legenda: "Quarto com TV" },
+    { src: "midia/apto/quarto-cortinas.jpg", legenda: "Quarto com cortinas" },
+    { src: "midia/apto/sala-sofa.jpg",       legenda: "Ambiente com sofá" },
+    { src: "midia/apto/banheiro.jpg",        legenda: "Banheiro" }
+  ],
+
+  // Fotos do condomínio (áreas comuns)
+  fotosCondominio: [
+    { src: "midia/condominio/aerea-praia.jpg",        legenda: "O condomínio à beira-mar" },
+    { src: "midia/condominio/aerea-piscinas.jpg",     legenda: "Vista aérea das piscinas" },
+    { src: "midia/condominio/piscina-principal.jpg",  legenda: "Piscina principal" },
+    { src: "midia/condominio/piscinas-jardins.jpg",   legenda: "Piscinas e jardins" },
+    { src: "midia/condominio/espreguicadeiras.jpg",   legenda: "Espreguiçadeiras" },
+    { src: "midia/condominio/piscina-infantil.jpg",   legenda: "Piscina infantil" },
+    { src: "midia/condominio/entrada.jpg",            legenda: "Entrada" },
+    { src: "midia/condominio/lago-gazebo.jpg",        legenda: "Lago e gazebo" },
+    { src: "midia/condominio/espaco-convivencia.jpg", legenda: "Espaço de convivência" }
+  ],
+
+  // true = destaca em amarelo os textos de exemplo que ainda precisam ser trocados.
+  // Mude para false quando terminar de editar.
+  destacarTextosDeExemplo: true
+};
+</script>
+
+<style>
+:root{
+  --abismo:#08344A;     /* azul profundo: textos e rodapé */
+  --mar:#0E4D64;        /* azul-mar: cor principal */
+  --lagoa:#2A9BB5;      /* azul das piscinas naturais */
+  --turquesa:#6FD3D0;   /* brilho da água rasa */
+  --areia:#F7EBD3;      /* areia molhada: fundos */
+  --areia-clara:#FCF6EA;
+  --duna:#E6CFA3;       /* areia seca: linhas e detalhes */
+  --coral:#F26B5B;      /* coral: ações */
+  --coral-escuro:#D9503F;
+  --ceu-1:#FDE8D2; --ceu-2:#FBD3B6; --ceu-3:#F8C3A6;
+
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua","URW Palladio L",Georgia,serif;
+  --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+
+  --w:1160px;
+  --r-s:10px; --r-m:18px; --r-l:28px;
+  --nav-h:68px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 12px);-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--sans);font-size:17px;line-height:1.6;color:var(--abismo);background:var(--areia-clara);-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.08;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(2rem,4.2vw,3.1rem)}
+h3{font-size:1.3rem;line-height:1.25}
+p{margin:0 0 1em}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:6px}
+.wrap{width:min(var(--w),100% - 40px);margin-inline:auto}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Textos de exemplo */
+body.mostrar-exemplos .ph{background:linear-gradient(transparent 62%,rgba(255,214,90,.55) 62%);box-decoration-break:clone;-webkit-box-decoration-break:clone}
+body.mostrar-exemplos .ph-bloco{outline:2px dashed rgba(242,107,91,.55);outline-offset:6px;border-radius:4px}
+
+/* ---------- Botões ---------- */
+.btn{--bg:var(--coral);--fg:#fff;display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-height:52px;padding:0 26px;border-radius:999px;border:0;background:var(--bg);color:var(--fg);font:600 1rem/1 var(--sans);text-decoration:none;cursor:pointer;transition:background .2s,transform .2s,box-shadow .2s;box-shadow:0 8px 22px -10px rgba(217,80,63,.8)}
+.btn:hover{--bg:var(--coral-escuro);transform:translateY(-1px)}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-ghost{--bg:transparent;--fg:var(--abismo);box-shadow:inset 0 0 0 1.5px currentColor}
+.btn-ghost:hover{--bg:rgba(8,52,74,.07)}
+.btn-sm{min-height:42px;padding:0 18px;font-size:.92rem}
+
+/* ---------- Menu fixo ---------- */
+.nav{position:fixed;inset:0 0 auto;z-index:50;height:var(--nav-h);transition:background .3s,box-shadow .3s}
+.nav.solid{background:rgba(252,246,234,.9);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);box-shadow:0 1px 0 rgba(8,52,74,.08)}
+.nav .wrap{height:100%;display:flex;align-items:center;gap:28px}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--serif);font-size:1.32rem;font-weight:600;letter-spacing:-.01em;white-space:nowrap}
+.marca svg{width:34px;height:34px;flex:none}
+.nav-links{display:flex;gap:26px;margin-left:auto;list-style:none;padding:0;margin-block:0}
+.nav-links a{text-decoration:none;font-size:.95rem;font-weight:500;opacity:.82;padding:6px 0;border-bottom:1.5px solid transparent;transition:opacity .2s,border-color .2s}
+.nav-links a:hover{opacity:1;border-color:var(--coral)}
+.menu-btn{display:none;margin-left:auto;background:none;border:0;width:44px;height:44px;border-radius:10px;cursor:pointer;color:var(--abismo)}
+.menu-btn svg{width:26px;height:26px}
+@media (max-width:860px){
+  .nav-links{position:fixed;top:var(--nav-h);left:0;right:0;flex-direction:column;gap:0;background:var(--areia-clara);padding:8px 20px 20px;box-shadow:0 18px 30px -18px rgba(8,52,74,.35);transform:translateY(-8px);opacity:0;pointer-events:none;transition:.25s}
+  .nav-links.aberto{transform:none;opacity:1;pointer-events:auto}
+  .nav-links a{display:block;padding:14px 4px;font-size:1.05rem;border-bottom:1px solid rgba(8,52,74,.08)}
+  .menu-btn{display:grid;place-items:center;margin-left:0}
+  .nav .btn-sm{margin-left:auto}
+  .nav .btn-sm{padding:0 14px}
+  .nav .wrap{gap:10px}
+}
+@media (max-width:360px){.marca span{font-size:1.12rem}.nav .btn-sm .txt{display:none}.nav .btn-sm{width:42px;padding:0}}
+
+/* ---------- Topo: o mar de verdade ---------- */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;overflow:hidden;background:var(--mar) center/cover no-repeat;color:#fff}
+.hero-midia{position:absolute;inset:0;z-index:0}
+.hero-midia video{width:100%;height:100%;object-fit:cover;display:block}
+.hero-midia::after{content:"";position:absolute;inset:0;background:
+  linear-gradient(180deg,rgba(8,52,74,.55) 0%,rgba(8,52,74,0) 22%),
+  linear-gradient(90deg,rgba(8,52,74,.82) 0%,rgba(8,52,74,.55) 42%,rgba(8,52,74,.08) 78%)}
+.hero-ceu{position:relative;z-index:2;flex:1;display:flex;align-items:center;padding:calc(var(--nav-h) + 4vh) 0 120px}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(32px,5vw,72px);align-items:center}
+.hero-txt{max-width:620px}
+.hero-txt .selo{max-width:470px;background:rgba(8,52,74,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.hero-form{scroll-margin-top:calc(var(--nav-h) + 16px)}
+.hero-form h2{font-size:1.6rem;margin-bottom:4px;color:var(--abismo)}
+.hero-form .form-intro{font-size:.95rem;color:#4f6f7c;margin-bottom:18px}
+.hero-form .campos{margin-bottom:18px}
+.selo-festas{position:relative;display:inline-flex;align-items:center;gap:10px;margin-bottom:22px;padding:7px 8px 7px 14px;border-radius:999px;background:linear-gradient(90deg,rgba(242,107,91,.38),rgba(252,246,234,.14));border:1px solid rgba(255,208,170,.7);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;text-decoration:none;font-weight:600;font-size:.95rem;line-height:1.2;white-space:nowrap;max-width:100%;animation:brilho-selo 2.6s ease-in-out infinite;transition:transform .2s}
+.selo-festas:hover{transform:translateY(-1px)}
+.selo-festas::before{content:"";position:absolute;inset:-1px;border-radius:inherit;border:2px solid var(--coral);opacity:0;animation:onda-selo 2.6s ease-out infinite;pointer-events:none}
+.selo-festas svg{width:20px;height:20px;flex:none;color:#FFD08A;animation:cintilar 2.6s ease-in-out infinite}
+.selo-festas .acao{background:var(--coral);color:#fff;padding:6px 12px;border-radius:999px;font-size:.85rem;box-shadow:0 4px 14px -4px rgba(242,107,91,.9)}
+.selo-festas .curto{display:none}
+@keyframes brilho-selo{0%,100%{box-shadow:0 0 0 0 rgba(242,107,91,0),0 10px 30px -14px rgba(242,107,91,.9)}50%{box-shadow:0 0 22px 2px rgba(242,107,91,.55),0 10px 30px -14px rgba(242,107,91,.9)}}
+@keyframes onda-selo{0%{transform:scale(1);opacity:.75}70%,100%{transform:scale(1.12,1.45);opacity:0}}
+@keyframes cintilar{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.2) rotate(18deg)}}
+@media (max-width:520px){.selo-festas .longo{display:none}.selo-festas .curto{display:inline}.selo-festas{font-size:.88rem;gap:8px;padding-left:12px}.selo-festas .acao{font-size:.8rem;padding:5px 10px}}
+@media (max-width:350px){.selo-festas{font-size:.78rem;gap:6px;padding-left:10px}.selo-festas svg{width:16px;height:16px}.selo-festas .acao{font-size:.72rem;padding:5px 8px}}
+.hero h1{font-size:clamp(2.6rem,5.6vw,4.9rem);line-height:.98;letter-spacing:-.025em;color:#fff;margin-bottom:.32em;text-wrap:balance;text-shadow:0 2px 30px rgba(4,30,43,.35)}
+.hero-sub{font-size:clamp(1.05rem,1.6vw,1.22rem);max-width:38ch;margin-bottom:1.5em;color:rgba(255,255,255,.92)}
+.hero .btn-ghost{--fg:#fff;background:rgba(255,255,255,.08);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.hero .btn-ghost:hover{--bg:rgba(255,255,255,.18);background:var(--bg)}
+.hero-borda{position:absolute;z-index:1;left:0;bottom:-1px;width:200%;height:70px;color:var(--areia-clara);animation:ondular 24s linear infinite}
+.hero-borda.b2{height:84px;opacity:.45;animation-duration:36s;animation-direction:reverse}
+@keyframes ondular{to{transform:translateX(-50%)}}
+@media (max-width:960px){.hero-grid{grid-template-columns:1fr}.hero-txt{max-width:640px}.hero-form{max-width:560px}}
+@media (max-width:700px){
+  .hero-midia::after{background:linear-gradient(180deg,rgba(8,52,74,.7) 0%,rgba(8,52,74,.45) 55%,rgba(8,52,74,.2) 100%)}
+  .hero-ceu{align-items:flex-start;padding-top:calc(var(--nav-h) + 5vh)}
+  .hero-midia video{object-position:82% center}
+}
+
+/* Menu sobre o vídeo */
+.nav:not(.solid) .marca,.nav:not(.solid) .menu-btn{color:#fff}
+@media (min-width:861px){.nav:not(.solid) .nav-links a{color:#fff;opacity:.9}}
+
+/* Barra de destaques */
+.destaques{position:relative;z-index:5;margin-top:-58px}
+.destaques ul{list-style:none;margin:0;padding:22px 12px;display:grid;grid-template-columns:repeat(5,1fr);background:var(--areia-clara);border-radius:var(--r-l);box-shadow:0 24px 50px -28px rgba(8,52,74,.45)}
+.destaques li{display:flex;align-items:center;justify-content:center;gap:12px;padding:6px 10px;font-weight:600;font-size:.98rem;line-height:1.25}
+.destaques li+li{border-left:1px solid var(--duna)}
+.destaques svg{width:30px;height:30px;flex:none;color:var(--lagoa)}
+@media (max-width:860px){
+  .destaques ul{grid-template-columns:repeat(2,1fr);row-gap:6px;padding:16px 8px}
+  .destaques li{justify-content:flex-start;padding:10px 12px}
+  .destaques li+li{border-left:0}
+  .destaques li:last-child{grid-column:1/-1;justify-content:center;border-top:1px solid var(--duna);padding-top:14px;margin-top:4px}
+}
+
+/* ---------- Seções ---------- */
+.secao{padding:clamp(72px,10vw,128px) 0}
+.secao-cab{max-width:640px;margin-bottom:clamp(36px,5vw,56px)}
+.secao-cab p{font-size:1.1rem;color:#3d5f6d;margin-top:.9em}
+.divisor{display:block;width:100%;height:46px;color:var(--areia)}
+.divisor.inv{transform:scaleY(-1)}
+
+/* O Apartamento */
+.apto-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(32px,6vw,80px);align-items:start}
+.apto-desc p{font-size:1.08rem}
+.comodos{list-style:none;padding:0;margin:0;border-top:1px solid var(--duna)}
+.comodos li{display:grid;grid-template-columns:44px 1fr;gap:4px 14px;padding:18px 0;border-bottom:1px solid var(--duna)}
+.comodos svg{width:30px;height:30px;color:var(--mar);grid-row:span 2;margin-top:2px}
+.comodos strong{font-family:var(--serif);font-size:1.18rem;font-weight:600}
+.comodos span{color:#3d5f6d;font-size:.98rem}
+@media (max-width:860px){.apto-grid{grid-template-columns:1fr}}
+
+.galeria{margin-top:clamp(48px,7vw,80px);display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.galeria button{position:relative;aspect-ratio:3/4;padding:0;border:0;border-radius:var(--r-m);overflow:hidden;cursor:zoom-in;background:var(--duna)}
+.galeria img,.galeria .foto-ex{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.galeria button:hover img,.galeria button:hover .foto-ex{transform:scale(1.04)}
+.galeria figcaption{position:absolute;left:10px;bottom:10px;background:rgba(252,246,234,.92);color:var(--abismo);font-size:.82rem;font-weight:600;padding:5px 11px;border-radius:999px}
+@media (max-width:860px){.galeria{grid-template-columns:repeat(3,1fr);gap:10px}}
+@media (max-width:560px){.galeria{grid-template-columns:repeat(2,1fr);gap:8px}}
+.foto-ex{display:grid;place-items:center;color:rgba(255,255,255,.9);font:600 .85rem var(--sans);
+  background:
+    radial-gradient(ellipse 60% 40% at 70% 30%,rgba(255,255,255,.35),transparent 70%),
+    linear-gradient(160deg,hsl(var(--h) 55% 72%),hsl(calc(var(--h) + 25) 50% 45%))}
+.foto-ex svg{width:44px;height:44px;opacity:.75}
+
+/* Lightbox */
+.lb{position:fixed;inset:0;z-index:100;background:rgba(4,30,43,.94);display:none;align-items:center;justify-content:center;padding:60px 16px}
+.lb.aberto{display:flex}
+.lb-midia{max-width:min(1100px,100%);max-height:100%;width:100%;display:flex;flex-direction:column;align-items:center;gap:14px}
+.lb-midia img,.lb-midia .foto-ex{max-height:80vh;width:auto;max-width:100%;border-radius:var(--r-s)}
+.lb-midia .foto-ex{width:min(900px,100%);aspect-ratio:3/2;height:auto}
+.lb-leg{color:var(--areia);font-size:.95rem}
+.lb button{position:absolute;background:rgba(252,246,234,.12);color:#fff;border:0;width:52px;height:52px;border-radius:50%;cursor:pointer;display:grid;place-items:center}
+.lb button:hover{background:rgba(252,246,234,.25)}
+.lb button svg{width:24px;height:24px}
+.lb-fechar{top:14px;right:14px}
+.lb-ant{left:14px;top:50%;transform:translateY(-50%)}
+.lb-prox{right:14px;top:50%;transform:translateY(-50%)}
+@media (max-width:700px){.lb-ant,.lb-prox{top:auto;bottom:14px;transform:none}.lb-ant{left:calc(50% - 62px)}.lb-prox{right:calc(50% - 62px)}}
+
+/* Comodidades */
+.comod{background:var(--areia)}
+.comod-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,40px)}
+.comod-bloco{background:var(--areia-clara);border-radius:var(--r-l);padding:clamp(26px,4vw,44px)}
+.comod-bloco h3{font-size:1.6rem;display:flex;align-items:center;gap:12px;margin-bottom:22px}
+.comod-bloco h3 svg{width:32px;height:32px;color:var(--coral)}
+.lista-check{list-style:none;margin:0;padding:0;columns:2;column-gap:28px}
+.lista-check li{break-inside:avoid;position:relative;padding:7px 0 7px 30px;font-size:.98rem;line-height:1.4}
+.lista-check li::before{content:"";position:absolute;left:0;top:11px;width:18px;height:10px;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 10'%3E%3Cpath d='M1 6q2-4 4 0t4 0 4 0 4 0' fill='none' stroke='%232A9BB5' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E")}
+@media (max-width:860px){.comod-grid{grid-template-columns:1fr}}
+@media (max-width:420px){.lista-check{columns:1}}
+
+/* Condomínio */
+.condo{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(28px,5vw,64px);align-items:end;margin-bottom:clamp(36px,5vw,56px)}
+.condo p{font-size:1.08rem;color:#2f5363;max-width:60ch}
+.condo-numeros{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--abismo)}
+.condo-numeros li{padding:16px 10px 0 0}
+.condo-numeros strong{display:block;font-family:var(--serif);font-size:clamp(1.7rem,3vw,2.3rem);font-weight:600;line-height:1.1;color:var(--mar)}
+.condo-numeros span{font-size:.9rem;color:#4f6f7c;line-height:1.3;display:block;margin-top:4px}
+@media (max-width:860px){.condo{grid-template-columns:1fr}}
+
+/* Galeria do condomínio */
+.galeria-condo{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:clamp(150px,16vw,230px);gap:12px;margin-bottom:clamp(36px,5vw,56px)}
+.galeria-condo button{position:relative;padding:0;border:0;border-radius:var(--r-m);overflow:hidden;cursor:zoom-in;background:var(--duna)}
+.galeria-condo button:first-child{grid-column:span 2;grid-row:span 2}
+.galeria-condo img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.galeria-condo button:hover img{transform:scale(1.04)}
+.galeria-condo figcaption{position:absolute;left:10px;bottom:10px;background:rgba(252,246,234,.92);color:var(--abismo);font-size:.82rem;font-weight:600;padding:5px 11px;border-radius:999px}
+@media (max-width:700px){.galeria-condo{grid-template-columns:repeat(2,1fr);grid-auto-rows:140px;gap:8px}.galeria-condo button:first-child{grid-column:1/-1;grid-row:span 1;}}
+
+/* Região */
+.regiao-grid{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:clamp(170px,19vw,260px);gap:12px}
+.regiao-grid figure{position:relative;margin:0;border-radius:var(--r-m);overflow:hidden;background:var(--duna);grid-column:span 2}
+.regiao-grid figure:nth-child(1){grid-column:span 4;grid-row:span 2}
+.regiao-grid img{width:100%;height:100%;object-fit:cover}
+.regiao-grid figcaption{position:absolute;inset:auto 0 0 0;padding:40px 16px 12px;background:linear-gradient(transparent,rgba(4,30,43,.75));color:#fff;font-weight:600;font-size:.98rem;line-height:1.3}
+.regiao-grid figcaption small{display:block;font-weight:400;font-size:.72rem;opacity:.8;margin-top:3px}
+.regiao-grid figcaption a{color:inherit}
+@media (max-width:700px){.regiao-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:170px;gap:8px}.regiao-grid figure{grid-column:span 1}.regiao-grid figure:nth-child(1),.regiao-grid figure:nth-child(6){grid-column:1/-1;grid-row:span 1}}
+.local-acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.local-acoes .btn{min-height:46px;font-size:.95rem}
+
+/* Localização */
+.local-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,64px);align-items:stretch}
+.mapa{border-radius:var(--r-l);overflow:hidden;min-height:420px;background:var(--areia);position:relative}
+.mapa iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.tabua{position:relative;list-style:none;margin:0;padding:0 0 0 34px}
+.tabua::before{content:"";position:absolute;left:9px;top:12px;bottom:12px;width:2px;background:repeating-linear-gradient(var(--lagoa) 0 6px,transparent 6px 12px)}
+.tabua li{position:relative;display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:14px 0;border-bottom:1px solid var(--duna)}
+.tabua li::before{content:"";position:absolute;left:-31px;top:21px;width:14px;height:14px;border-radius:50%;background:var(--areia-clara);border:3px solid var(--lagoa)}
+.tabua li:first-child::before{background:var(--coral);border-color:var(--coral)}
+.tabua .lugar{font-weight:600}
+.tabua .lugar small{display:block;font-weight:400;color:#4f6f7c;font-size:.88rem}
+.tabua .tempo{font-family:var(--serif);font-size:1.25rem;white-space:nowrap;color:var(--mar)}
+.local-end{margin-top:22px;font-size:.95rem;color:#3d5f6d}
+@media (max-width:860px){.local-grid{grid-template-columns:1fr}.mapa{min-height:320px;order:2}}
+
+/* Consulta de datas */
+.selo{display:flex;gap:14px;align-items:flex-start;border:1px solid rgba(111,211,208,.45);border-radius:var(--r-m);padding:16px 18px}
+.selo svg{width:30px;height:30px;color:var(--turquesa);flex:none}
+.selo strong{display:block;font-size:1.08rem;color:#fff}
+.selo span{font-size:.95rem;color:rgba(252,246,234,.8)}
+.form{background:var(--areia-clara);color:var(--abismo);border-radius:var(--r-l);padding:clamp(24px,4vw,40px);box-shadow:0 30px 60px -30px rgba(0,0,0,.5)}
+.campos{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.campo{display:flex;flex-direction:column;gap:6px}
+.campo.cheio{grid-column:1/-1}
+.campo label{font-size:.9rem;font-weight:600}
+.campo input,.campo select{font:inherit;font-size:16px;height:52px;padding:0 14px;border-radius:var(--r-s);border:1.5px solid var(--duna);background:#fff;color:var(--abismo);width:100%;min-width:0;-webkit-appearance:none;appearance:none}
+.campo select{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230E4D64' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center/20px;padding-right:40px}
+.campo input:focus,.campo select:focus{outline:none;border-color:var(--lagoa);box-shadow:0 0 0 3px rgba(42,155,181,.25)}
+.erro{color:var(--coral-escuro);font-size:.92rem;font-weight:600;min-height:1.4em;margin:-6px 0 8px}
+.form .btn{width:100%;padding:0 16px}
+.form-alt{margin-top:18px;text-align:center;font-size:.92rem;color:#4f6f7c;white-space:nowrap}
+@media (max-width:380px){.form-alt{font-size:.82rem}}
+@media (max-width:340px){.form-alt{font-size:.72rem}}
+.form-alt a{font-weight:600;color:var(--mar)}
+@media (max-width:420px){.campos{grid-template-columns:1fr}}
+
+/* Avaliações */
+.avals{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,3vw,32px)}
+.aval{margin:0;padding:30px 4px 0;border-top:2px solid var(--abismo);display:flex;flex-direction:column}
+.aval .estrelas{color:var(--coral);letter-spacing:3px;font-size:1.05rem;margin-bottom:14px}
+.aval blockquote{margin:0 0 22px;font-family:var(--serif);font-size:1.22rem;line-height:1.45;flex:1}
+.aval figcaption{font-size:.92rem;color:#4f6f7c}
+.aval figcaption strong{color:var(--abismo);display:block;font-size:1rem}
+@media (max-width:860px){.avals{grid-template-columns:1fr}}
+
+/* Dúvidas */
+.duvidas{background:var(--areia)}
+.faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(32px,6vw,80px);align-items:start}
+.faq details{border-bottom:1px solid var(--duna)}
+.faq details:first-child{border-top:1px solid var(--duna)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;font-family:var(--serif);font-size:1.22rem;font-weight:600}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .mais{flex:none;width:34px;height:34px;border-radius:50%;background:var(--areia-clara);display:grid;place-items:center;transition:transform .3s,background .3s}
+.faq summary .mais svg{width:16px;height:16px}
+.faq details[open] summary .mais{transform:rotate(45deg);background:var(--coral);color:#fff}
+.faq .resp{padding:0 50px 22px 0;color:#2f5363}
+.faq .resp p:last-child{margin:0}
+@media (max-width:860px){.faq-grid{grid-template-columns:1fr}}
+
+/* Rodapé */
+.rodape{background:var(--abismo);color:rgba(252,246,234,.82);padding:72px 0 calc(40px + env(safe-area-inset-bottom));position:relative}
+.rodape .marca{color:#fff;font-size:1.6rem}
+.rodape-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:40px}
+.rodape h3{font-family:var(--sans);font-size:.95rem;font-weight:600;color:#fff;margin-bottom:14px}
+.rodape ul{list-style:none;margin:0;padding:0}
+.rodape li{margin-bottom:9px}
+.rodape a{text-decoration:none}
+.rodape a:hover{color:#fff;text-decoration:underline}
+.rodape-fim{margin-top:56px;padding-top:24px;border-top:1px solid rgba(252,246,234,.14);font-size:.85rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+@media (max-width:860px){.rodape-grid{grid-template-columns:1fr}}
+
+/* WhatsApp flutuante */
+.wa-flutuante{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:70;width:62px;height:62px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;box-shadow:0 12px 28px -8px rgba(18,140,70,.7);transition:transform .2s}
+.wa-flutuante:hover{transform:scale(1.07)}
+.wa-flutuante svg{width:32px;height:32px}
+.wa-flutuante::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #25D366;animation:pulso 2.6s ease-out infinite}
+@keyframes pulso{0%{transform:scale(1);opacity:.8}80%,100%{transform:scale(1.55);opacity:0}}
+
+/* Entrada do topo: um único momento orquestrado */
+.hero-txt>*{animation:subir .9s cubic-bezier(.2,.7,.2,1) both}
+.hero-txt>*:nth-child(2){animation-delay:.12s}
+.hero-txt>*:nth-child(3){animation-delay:.24s}
+.hero-txt>*:nth-child(4){animation-delay:.36s}
+.hero-form{animation:subir .9s .32s cubic-bezier(.2,.7,.2,1) both}
+@keyframes subir{from{opacity:0;transform:translateY(18px)}}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+
+<body>
+<a href="#apartamento" class="sr-only">Pular para o conteúdo</a>
+
+<!-- Ícones reutilizáveis -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M19.05 4.91A9.82 9.82 0 0 0 12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01Zm-7.01 15.24h-.01a8.23 8.23 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23a8.2 8.2 0 0 1 5.83 2.42 8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.22-8.24 8.22Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.79.98-.14.16-.29.18-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.13-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48a.92.92 0 0 0-.67.31c-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.02 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.22-.16-.47-.28Z"/></symbol>
+    <symbol id="i-cama" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18V7M21 18v-5a3 3 0 0 0-3-3h-7v6M3 15h18M3 18h18"/><circle cx="7" cy="11.5" r="1.8"/></symbol>
+    <symbol id="i-pessoas" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c.6-3.3 3-5 6-5s5.4 1.7 6 5"/><circle cx="17" cy="9" r="2.4"/><path d="M16.5 13.5c2.4.2 4 1.7 4.5 4.5"/></symbol>
+    <symbol id="i-wifi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.6 15.9a5 5 0 0 1 6.8 0"/><circle cx="12" cy="19" r="1" fill="currentColor"/></symbol>
+    <symbol id="i-ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 2v20M4 6.5l16 11M20 6.5l-16 11M9.5 3.5 12 6l2.5-2.5M9.5 20.5 12 18l2.5 2.5"/></symbol>
+    <symbol id="i-praia" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12 6.5 21"/><path d="M3.5 9.5a9 9 0 0 1 16.5-1Z"/><path d="M2 21c2-1.3 4-1.3 6 0s4 1.3 6 0 4-1.3 6 0"/></symbol>
+    <symbol id="i-sofa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11V8a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v3"/><path d="M3 13a2 2 0 0 1 4 0v2h10v-2a2 2 0 0 1 4 0v5H3Z"/><path d="M6 18v2M18 18v2"/></symbol>
+    <symbol id="i-panela" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16v5a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4Z"/><path d="M2 11h2M20 11h2M9 7c0-1 1-1.5 1-2.5M13 7c0-1 1-1.5 1-2.5"/></symbol>
+    <symbol id="i-rede" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18M21 3v18M3 8c3 7 15 7 18 0"/><path d="M7 11.5v3M12 13v3M17 11.5v3"/></symbol>
+    <symbol id="i-casa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></symbol>
+    <symbol id="i-predio" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5l8-2v18M12 8h8v13M2 21h20M7 8h2M7 12h2M7 16h2M15 12h2M15 16h2"/></symbol>
+    <symbol id="i-selo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5 14.6 4l3-.2.8 2.9 2.4 1.8-1 2.8 1 2.8-2.4 1.8-.8 2.9-3-.2L12 21.5 9.4 20l-3 .2-.8-2.9-2.4-1.8 1-2.8-1-2.8 2.4-1.8.8-2.9 3 .2Z"/><path d="m8.5 12 2.4 2.4 4.6-4.8"/></symbol>
+    <symbol id="i-foto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="16" cy="9.5" r="1.6"/><path d="m3 16 5-5 4 4 3-2 6 5"/></symbol>
+    <symbol id="i-mais" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></symbol>
+    <symbol id="i-marca" viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#0E4D64"/><path d="M9 21a11 11 0 0 1 22 0Z" fill="#F26B5B"/><path d="M7 25.5q3.25-2.6 6.5 0t6.5 0 6.5 0 6.5 0" stroke="#6FD3D0" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M11 31q2.25-1.8 4.5 0t4.5 0 4.5 0 4.5 0" stroke="#F7EBD3" stroke-width="2.2" fill="none" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<!-- ============ 1. MENU FIXO ============ -->
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#topo" class="marca" aria-label="Início">
+      <svg aria-hidden="true"><use href="#i-marca"/></svg>
+      <span data-cfg="nome">Maré Mansa</span>
+    </a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#apartamento">O Apartamento</a></li>
+      <li><a href="#comodidades">Comodidades</a></li>
+      <li><a href="#localizacao">Localização</a></li>
+      <li><a href="#duvidas">Dúvidas</a></li>
+    </ul>
+    <a class="btn btn-sm" data-wa href="#" target="_blank" rel="noopener" aria-label="Reservar pelo WhatsApp">
+      <svg aria-hidden="true"><use href="#i-wa"/></svg><span class="txt">Reservar</span>
+    </a>
+    <button class="menu-btn" id="menu-btn" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-links">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+<!-- ============ 2. TOPO ============ -->
+<section class="hero" id="topo">
+  <div class="hero-midia" aria-hidden="true">
+    <video id="video-topo" autoplay muted loop playsinline preload="auto"></video>
+  </div>
+  <div class="hero-ceu">
+    <div class="wrap hero-grid">
+      <div class="hero-txt">
+        <a class="selo-festas" id="selo-festas" href="#" target="_blank" rel="noopener" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2l2.2 6.3L20.5 9l-5 4 1.6 6.6L12 16.2 6.9 19.6 8.5 13l-5-4 6.3-.7z"/></svg>
+          <span class="longo"></span><span class="curto"></span><span class="acao"></span>
+        </a>
+        <h1>Seu refúgio em São Miguel dos Milagres</h1>
+        <p class="hero-sub">Apartamento com <span data-cfg="quartos">2</span> quartos para até <span data-cfg="hospedes">6</span> hóspedes no <span data-cfg="condominio">Milagres Beach Residence</span>, condomínio pé na areia diante do mar mais calmo de Alagoas.</p>
+        <div class="selo">
+          <svg aria-hidden="true"><use href="#i-selo"/></svg>
+          <div><strong>Reserva direta, sem taxa de plataforma</strong><span>Falando direto com a gente você não paga as taxas de serviço do Airbnb e do Booking.</span></div>
+        </div>
+      </div>
+
+      <!-- 7. CONSULTA DE DATAS -->
+      <form class="form hero-form" id="consulta" novalidate>
+        <h2>Consulte as datas</h2>
+        <p class="form-intro">Escolha o período e enviamos a mensagem pronta no WhatsApp.</p>
+        <div class="campos">
+          <div class="campo"><label for="checkin">Check-in</label><input type="date" id="checkin" required></div>
+          <div class="campo"><label for="checkout">Check-out</label><input type="date" id="checkout" required></div>
+          <div class="campo cheio"><label for="hospedes">Hóspedes</label><select id="hospedes"></select></div>
+        </div>
+        <p class="erro" id="erro" role="alert"></p>
+        <button type="submit" class="btn"><svg aria-hidden="true"><use href="#i-wa"/></svg>Consultar datas no WhatsApp</button>
+        <p class="form-alt">Também estamos no <a data-airbnb href="#" target="_blank" rel="noopener">Airbnb</a> e no <a data-booking href="#" target="_blank" rel="noopener">Booking</a></p>
+      </form>
+    </div>
+  </div>
+
+  <svg class="hero-borda b2" viewBox="0 0 2880 70" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 35 Q180 10 360 35 T720 35 T1080 35 T1440 35 T1800 35 T2160 35 T2520 35 T2880 35 V70 H0Z"/></svg>
+  <svg class="hero-borda " viewBox="0 0 2880 70" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 35 Q180 55 360 35 T720 35 T1080 35 T1440 35 T1800 35 T2160 35 T2520 35 T2880 35 V70 H0Z"/></svg>
+</section>
+
+<!-- ============ 3. DESTAQUES ============ -->
+<div class="destaques">
+  <div class="wrap">
+    <ul>
+      <li><svg aria-hidden="true"><use href="#i-cama"/></svg><span><span data-cfg="quartos">2</span> quartos</span></li>
+      <li><svg aria-hidden="true"><use href="#i-pessoas"/></svg><span>Até <span data-cfg="hospedes">6</span> hóspedes</span></li>
+      <li><svg aria-hidden="true"><use href="#i-wifi"/></svg>Wi-Fi</li>
+      <li><svg aria-hidden="true"><use href="#i-ar"/></svg>Ar-condicionado</li>
+      <li><svg aria-hidden="true"><use href="#i-praia"/></svg><span data-cfg="distanciaPraia">Pé na areia</span></li>
+    </ul>
+  </div>
+</div>
+
+<!-- ============ 4. O APARTAMENTO ============ -->
+<section class="secao" id="apartamento">
+  <div class="wrap">
+    <div class="apto-grid">
+      <div class="apto-desc">
+        <div class="secao-cab">
+          <h2>Um apartamento para desacelerar</h2>
+        </div>
+        <p>Acorde com a brisa do mar, tome o café na varanda e esteja na areia em poucos minutos. O apartamento foi pensado para quem quer viver o ritmo tranquilo de São Miguel dos Milagres, com conforto de casa e tudo à mão.</p>
+        <p>São dois quartos climatizados, sala integrada à cozinha completa e uma varanda ampla com mesa para 6 pessoas e espaço de convivência, perfeita para o fim de tarde. Ideal para casais, famílias pequenas ou amigos.</p>
+      </div>
+
+      <ul class="comodos">
+        <li><svg aria-hidden="true"><use href="#i-cama"/></svg><strong>Quarto 1</strong><span>Cama de casal, ar-condicionado e guarda-roupa</span></li>
+        <li><svg aria-hidden="true"><use href="#i-cama"/></svg><strong>Quarto 2</strong><span>Cama de casal, ar-condicionado e TV</span></li>
+        <li><svg aria-hidden="true"><use href="#i-sofa"/></svg><strong>Sala</strong><span>Sofá, smart TV e painel de madeira</span></li>
+        <li><svg aria-hidden="true"><use href="#i-panela"/></svg><strong>Cozinha</strong><span>Geladeira, cooktop, forno, micro-ondas e utensílios</span></li>
+        <li><svg aria-hidden="true"><use href="#i-rede"/></svg><strong>Varanda</strong><span>Ampla, com mesa para 6 pessoas e espaço de convivência</span></li>
+      </ul>
+    </div>
+
+    <div class="galeria" id="galeria" aria-label="Galeria de fotos"></div>
+  </div>
+</section>
+
+<!-- ============ 5. COMODIDADES ============ -->
+<svg class="divisor" viewBox="0 0 1440 46" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 46V26Q180 6 360 26T720 26T1080 26T1440 26V46Z"/></svg>
+<section class="secao comod" id="comodidades" style="padding-top:clamp(40px,6vw,80px)">
+  <div class="wrap">
+    <div class="secao-cab">
+      <h2>Comodidades</h2>
+      <p>O essencial para chegar e já se sentir de férias.</p>
+    </div>
+    <!-- [CONFIRMAR] Dados do condomínio reunidos dos anúncios de lançamento (Lopes e Apto.vc) -->
+    <div class="condo">
+      <div>
+        <h3 style="font-size:clamp(1.6rem,3vw,2.1rem);margin-bottom:.5em" data-cfg="condominio">Milagres Beach Residence</h3>
+        <p>Condomínio fechado à beira-mar no Centro de São Miguel dos Milagres, com arquitetura de formas suaves e materiais que conversam com a paisagem. Do portão você já está na areia, e a área de lazer completa garante dias tranquilos para todas as idades.</p>
+      </div>
+      <ul class="condo-numeros ph-bloco">
+        <li><strong>222 m</strong><span>de frente para a praia</span></li>
+        <li><strong>3</strong><span>piscinas, incluindo raia e infantil</span></li>
+        <li><strong>24h</strong><span>de segurança</span></li>
+      </ul>
+    </div>
+    <div class="galeria-condo" id="galeria-condo" aria-label="Fotos do condomínio"></div>
+    <div class="comod-grid">
+      <div class="comod-bloco">
+        <h3><svg aria-hidden="true"><use href="#i-casa"/></svg>No apartamento</h3>
+        <!-- [SUBSTITUIR] Ajuste a lista conforme o seu apartamento -->
+        <ul class="lista-check ph-bloco">
+          <li>Wi-Fi</li>
+          <li>Ar-condicionado nos quartos</li>
+          <li>Smart TV</li>
+          <li>Cozinha completa</li>
+          <li>Roupa de cama e banho</li>
+          <li>Máquina de lavar</li>
+          <li>Ferro e tábua de passar</li>
+          <li>Secador de cabelo</li>
+          <li>Varanda mobiliada</li>
+          <li>Cadeiras e guarda-sol de praia</li>
+        </ul>
+      </div>
+      <div class="comod-bloco">
+        <h3><svg aria-hidden="true"><use href="#i-predio"/></svg>No condomínio</h3>
+        <!-- [CONFIRMAR] Lista montada a partir dos anúncios do empreendimento -->
+        <ul class="lista-check ph-bloco">
+          <li>Acesso direto à praia</li>
+          <li>Piscina adulto</li>
+          <li>Piscina com raia</li>
+          <li>Piscina infantil</li>
+          <li>Deck molhado</li>
+          <li>Bar</li>
+          <li>Academia</li>
+          <li>Salão de jogos</li>
+          <li>Playground</li>
+          <li>Quadra de vôlei e beach tennis</li>
+          <li>Minicampo de futebol</li>
+          <li>Gazebo e área verde</li>
+          <li>Elevador</li>
+          <li>Estacionamento</li>
+          <li>Segurança 24 horas</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+<svg class="divisor inv" viewBox="0 0 1440 46" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 46V26Q180 6 360 26T720 26T1080 26T1440 26V46Z"/></svg>
+
+<!-- ============ 6. LOCALIZAÇÃO ============ -->
+<section class="secao" id="localizacao">
+  <div class="wrap">
+    <div class="secao-cab">
+      <h2>Na Rota Ecológica dos Milagres</h2>
+      <p>Mar calmo, piscinas naturais e coqueirais no litoral norte de Alagoas. Do apartamento até:</p>
+    </div>
+    <div class="local-grid">
+      <div>
+        <!-- [SUBSTITUIR] Confira os tempos a partir do seu endereço -->
+        <ol class="tabua ph-bloco">
+          <li><span class="lugar">Praia<small>Saída direta do condomínio para a areia</small></span><span class="tempo">1 min a pé</span></li>
+          <li><span class="lugar">Mercado<small>Compras do dia a dia</small></span><span class="tempo">5 min</span></li>
+          <li><span class="lugar">Restaurantes<small>Frutos do mar e cozinha regional</small></span><span class="tempo">5 min</span></li>
+          <li><span class="lugar">Piscinas naturais<small>Passeio de jangada, conforme a maré</small></span><span class="tempo">10 min</span></li>
+          <li><span class="lugar">Praia do Toque<small>Uma das mais bonitas da região</small></span><span class="tempo">15 min de carro</span></li>
+          <li><span class="lugar">Aeroporto de Maceió<small>Zumbi dos Palmares</small></span><span class="tempo">1h40 de carro</span></li>
+        </ol>
+        <p class="local-end"><strong data-cfg="condominio">Milagres Beach Residence</strong><br>Centro, São Miguel dos Milagres, Alagoas</p>
+        <div class="local-acoes">
+          <a class="btn" id="como-chegar" href="#" target="_blank" rel="noopener">Como chegar</a>
+          <a class="btn btn-ghost" id="abrir-mapa" href="#" target="_blank" rel="noopener">Abrir no Google Maps</a>
+        </div>
+      </div>
+      <div class="mapa">
+        <iframe id="mapa" title="Mapa com a localização do Milagres Beach Residence" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ A REGIÃO ============ -->
+<section class="secao" id="regiao" style="padding-top:0">
+  <div class="wrap">
+    <div class="secao-cab">
+      <h2>Conheça Milagres</h2>
+      <p>Vila de pescadores no coração da Rota Ecológica, com mar de águas mornas, coqueirais até onde a vista alcança e piscinas naturais que surgem na maré baixa.</p>
+    </div>
+    <div class="regiao-grid">
+      <figure><img src="midia/regiao/porto-da-rua.jpg" alt="Vista aérea da Praia de Porto da Rua com barcos no mar turquesa" loading="lazy"><figcaption>Praia de Porto da Rua<small>Foto: <a href="https://commons.wikimedia.org/wiki/File:Praia_de_Porto_da_Rua,_S%C3%A3o_Miguel_dos_Milagres,_Alagoas.jpg" target="_blank" rel="noopener">Sitenl</a>, CC BY-SA 4.0</small></figcaption></figure>
+      <figure><img src="midia/regiao/piscinas-naturais.jpg" alt="Recifes expostos na maré baixa formando piscinas naturais" loading="lazy"><figcaption>Piscinas naturais na maré baixa<small>Foto: <a href="https://commons.wikimedia.org/wiki/File:Beach_Sao_Miguel_Dos_Milagres_Alagoas_(140207749).jpeg" target="_blank" rel="noopener">Marcos Pereira Júnior</a>, CC0</small></figcaption></figure>
+      <figure><img src="midia/regiao/capela.jpg" alt="Capela branca entre coqueiros ao entardecer" loading="lazy"><figcaption>Capela dos Milagres<small>Foto: <a href="https://commons.wikimedia.org/wiki/File:Capela_dos_Milagres_(49067567672).jpg" target="_blank" rel="noopener">Rafael Vianna Croffi</a>, CC BY 2.0</small></figcaption></figure>
+      <figure><img src="midia/regiao/coqueiro.jpg" alt="Coqueiro inclinado sobre o mar verde-água" loading="lazy"><figcaption>Mar verde-água e coqueiros<small>Foto: <a href="https://commons.wikimedia.org/wiki/File:S%C3%A3o_Miguel_dos_Milagres_-_Alagoas_(1).jpg" target="_blank" rel="noopener">Beto Quissak</a>, CC BY-SA 4.0</small></figcaption></figure>
+      <figure><img src="midia/regiao/jangada.jpg" alt="Jangada na areia com o mar raso ao fundo" loading="lazy"><figcaption>Jangadas na maré baixa<small>Foto: <a href="https://commons.wikimedia.org/wiki/File:S%C3%A3o_Miguel_dos_Milagres,_Alagoas,_Brasil.jpg" target="_blank" rel="noopener">Marcos Maurilio Ribeiro</a>, CC BY 2.0</small></figcaption></figure>
+      <figure><img src="midia/regiao/coqueiral.jpg" alt="Praia deserta com coqueiral e mar calmo" loading="lazy"><figcaption>Barra do Camaragibe<small>Foto: <a href="https://commons.wikimedia.org/wiki/File:Barra_do_Camaragibe_-_S%C3%A3o_Miguel_dos_Milagres_(51729525600).jpg" target="_blank" rel="noopener">Otávio Nogueira</a>, CC BY 2.0</small></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8. AVALIAÇÕES ============
+     Seção removida por enquanto. Para voltar, use avaliações reais dos hóspedes
+     (o estilo .avals/.aval continua no CSS). -->
+
+<!-- ============ 9. DÚVIDAS ============ -->
+<svg class="divisor" viewBox="0 0 1440 46" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 46V26Q180 6 360 26T720 26T1080 26T1440 26V46Z"/></svg>
+<section class="secao duvidas" id="duvidas" style="padding-top:clamp(40px,6vw,80px)">
+  <div class="wrap faq-grid">
+    <div class="secao-cab">
+      <h2>Dúvidas frequentes</h2>
+      <p>Não encontrou o que procurava? <a data-wa href="#" target="_blank" rel="noopener">Fale com a gente no WhatsApp</a>.</p>
+    </div>
+    <!-- [SUBSTITUIR] Ajuste as respostas conforme as regras da casa -->
+    <div class="faq">
+      <details>
+        <summary>Qual o horário de check-in e check-out?<span class="mais"><svg><use href="#i-mais"/></svg></span></summary>
+        <div class="resp"><p class="ph">Check-in a partir das 14h e check-out até as 11h. Se precisar de outro horário, consulte a disponibilidade.</p></div>
+      </details>
+      <details>
+        <summary>Quantas pessoas o apartamento acomoda?<span class="mais"><svg><use href="#i-mais"/></svg></span></summary>
+        <div class="resp"><p>Até <span data-cfg="hospedes">6</span> hóspedes, distribuídos em <span data-cfg="quartos">2</span> quartos. <span class="ph">Crianças de até 2 anos não contam na capacidade.</span></p></div>
+      </details>
+      <details>
+        <summary>Posso levar meu pet?<span class="mais"><svg><use href="#i-mais"/></svg></span></summary>
+        <div class="resp"><p class="ph">Aceitamos pets de pequeno porte mediante consulta prévia. Fale com a gente antes de reservar.</p></div>
+      </details>
+      <details>
+        <summary>Existe taxa de limpeza?<span class="mais"><svg><use href="#i-mais"/></svg></span></summary>
+        <div class="resp"><p class="ph">Sim, cobramos uma taxa única de limpeza de R$ 150 por estadia, informada junto com o orçamento.</p></div>
+      </details>
+      <details>
+        <summary>Qual a política de cancelamento?<span class="mais"><svg><use href="#i-mais"/></svg></span></summary>
+        <div class="resp"><p class="ph">Cancelamentos com até 30 dias de antecedência têm reembolso integral. Entre 30 e 7 dias, reembolso de 50%. Com menos de 7 dias, não há reembolso.</p></div>
+      </details>
+      <details>
+        <summary>Qual a voltagem das tomadas?<span class="mais"><svg><use href="#i-mais"/></svg></span></summary>
+        <div class="resp"><p class="ph">A voltagem em São Miguel dos Milagres é 220V. Confira seus aparelhos antes de ligar.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============ 10. RODAPÉ ============ -->
+<footer class="rodape">
+  <div class="wrap">
+    <div class="rodape-grid">
+      <div>
+        <a href="#topo" class="marca"><svg aria-hidden="true"><use href="#i-marca"/></svg><span data-cfg="nome">Maré Mansa</span></a>
+        <p style="margin-top:14px;max-width:36ch">Apartamento por temporada no <span data-cfg="condominio">Milagres Beach Residence</span>, em São Miguel dos Milagres, Alagoas.</p>
+      </div>
+      <div>
+        <h3>Contato</h3>
+        <ul>
+          <li><a data-wa href="#" target="_blank" rel="noopener" id="wa-num">WhatsApp</a></li>
+          <li id="li-email"><a id="link-email" href="#"></a></li>
+          <li id="li-insta"><a id="link-insta" href="#" target="_blank" rel="noopener"></a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Também estamos em</h3>
+        <ul>
+          <li><a data-airbnb href="#" target="_blank" rel="noopener">Airbnb</a></li>
+          <li><a data-booking href="#" target="_blank" rel="noopener">Booking</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="rodape-fim">
+      <span>© <span id="ano"></span> <span data-cfg="nome">Maré Mansa</span></span>
+      <span><span data-cfg="condominio">Milagres Beach Residence</span>, Centro, São Miguel dos Milagres, AL</span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-flutuante" data-wa href="#" target="_blank" rel="noopener" aria-label="Conversar no WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg></a>
+
+<!-- Lightbox -->
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Foto ampliada" hidden>
+  <button class="lb-fechar" id="lb-fechar" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <button class="lb-ant" id="lb-ant" aria-label="Foto anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m15 6-6 6 6 6"/></svg></button>
+  <div class="lb-midia" id="lb-midia"></div>
+  <button class="lb-prox" id="lb-prox" aria-label="Próxima foto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg></button>
+</div>
+
+<script>
+(function(){
+  const C = CONFIG;
+  const $ = (s, el=document) => el.querySelector(s);
+  const $$ = (s, el=document) => [...el.querySelectorAll(s)];
+  const waLink = msg => `https://wa.me/${C.whatsapp}?text=${encodeURIComponent(msg)}`;
+
+  if (C.destacarTextosDeExemplo) document.body.classList.add('mostrar-exemplos');
+
+  /* Preenche textos e links a partir da configuração */
+  $$('[data-cfg]').forEach(el => { const v = C[el.dataset.cfg]; if (v !== undefined && v !== '') el.textContent = v; });
+  $$('[data-wa]').forEach(a => a.href = waLink(C.mensagemPadrao));
+  $$('[data-airbnb]').forEach(a => a.href = C.airbnb);
+  $$('[data-booking]').forEach(a => a.href = C.booking);
+  document.title = `${C.nome} | Apartamento por temporada em São Miguel dos Milagres`;
+
+  const n = C.whatsapp.replace(/\D/g,'');
+  if (n.length >= 12) $('#wa-num').textContent = `WhatsApp: +${n.slice(0,2)} ${n.slice(2,4)} ${n.slice(4,-4)}-${n.slice(-4)}`;
+  if (C.email) { $('#link-email').href = 'mailto:' + C.email; $('#link-email').textContent = C.email; $('#link-email').classList.add('ph'); } else $('#li-email').remove();
+  if (C.instagram) { $('#link-insta').href = 'https://instagram.com/' + C.instagram; $('#link-insta').textContent = 'Instagram: @' + C.instagram; } else $('#li-insta').remove();
+  $('#ano').textContent = new Date().getFullYear();
+  /* Selo de destaque no topo */
+  const D = C.destaqueTopo, sf = $('#selo-festas');
+  if (D && D.ativo) {
+    $('.longo', sf).textContent = D.texto;
+    $('.curto', sf).textContent = D.textoCurto || D.texto;
+    $('.acao', sf).textContent = D.acao;
+    sf.href = waLink(D.mensagem);
+    sf.hidden = false;
+  } else sf.remove();
+
+  /* Vídeo do topo */
+  const hero = $('#topo'), vid = $('#video-topo');
+  if (C.imagemTopo) { hero.style.backgroundImage = `url("${C.imagemTopo}")`; vid.poster = C.imagemTopo; }
+  const poucoMovimento = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (C.videoTopo && !poucoMovimento) { vid.src = C.videoTopo; vid.play().catch(() => {}); } else vid.remove();
+  const ll = `${C.latitude},${C.longitude}`;
+  $('#mapa').src = `https://www.google.com/maps?q=${ll}&z=16&output=embed`;
+  $('#abrir-mapa').href = `https://www.google.com/maps/search/?api=1&query=${ll}`;
+  $('#como-chegar').href = `https://www.google.com/maps/dir/?api=1&destination=${ll}`;
+
+  /* Menu */
+  const nav = $('#nav'), links = $('#nav-links'), mb = $('#menu-btn');
+  const onScroll = () => nav.classList.toggle('solid', scrollY > 40);
+  addEventListener('scroll', onScroll, {passive:true}); onScroll();
+  mb.addEventListener('click', () => { const ab = links.classList.toggle('aberto'); mb.setAttribute('aria-expanded', ab); });
+  $$('a', links).forEach(a => a.addEventListener('click', () => { links.classList.remove('aberto'); mb.setAttribute('aria-expanded', false); }));
+
+  /* Galeria */
+  const gal = $('#galeria');
+  const tons = [192, 28, 205, 175, 18, 200, 185, 38, 210, 170];
+  const midia = (f, i) => f.src
+    ? `<img src="${f.src}" alt="${f.legenda}" loading="lazy">`
+    : `<div class="foto-ex" style="--h:${tons[i % tons.length]}" role="img" aria-label="${f.legenda} (foto de exemplo)"><svg aria-hidden="true"><use href="#i-foto"/></svg></div>`;
+  function montarGaleria(el, lista){
+    lista.forEach((f, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-label', `Ampliar foto: ${f.legenda}`);
+      b.innerHTML = `<figure style="margin:0;height:100%">${midia(f, i)}<figcaption class="${f.src ? '' : 'ph'}">${f.legenda}</figcaption></figure>`;
+      b.addEventListener('click', () => abrir(lista, i));
+      el.appendChild(b);
+    });
+  }
+  montarGaleria(gal, C.fotos);
+  montarGaleria($('#galeria-condo'), C.fotosCondominio || []);
+
+  /* Lightbox */
+  const lb = $('#lb'), lbm = $('#lb-midia');
+  let atual = 0, origem = null, lista = C.fotos;
+  function mostrar(i){
+    atual = (i + lista.length) % lista.length;
+    const f = lista[atual];
+    lbm.innerHTML = midia(f, atual).replace(' loading="lazy"','') + `<div class="lb-leg">${f.legenda} <span style="opacity:.6">(${atual+1} de ${lista.length})</span></div>`;
+  }
+  function abrir(l, i){ lista = l; origem = document.activeElement; mostrar(i); lb.hidden = false; lb.classList.add('aberto'); document.body.style.overflow = 'hidden'; $('#lb-fechar').focus(); }
+  function fechar(){ lb.classList.remove('aberto'); lb.hidden = true; document.body.style.overflow = ''; origem && origem.focus(); }
+  $('#lb-fechar').onclick = fechar;
+  $('#lb-ant').onclick = () => mostrar(atual - 1);
+  $('#lb-prox').onclick = () => mostrar(atual + 1);
+  lb.addEventListener('click', e => { if (e.target === lb || e.target === lbm) fechar(); });
+  addEventListener('keydown', e => {
+    if (lb.hidden) return;
+    if (e.key === 'Escape') fechar();
+    if (e.key === 'ArrowLeft') mostrar(atual - 1);
+    if (e.key === 'ArrowRight') mostrar(atual + 1);
+    if (e.key === 'Tab') { // mantém o foco dentro do lightbox
+      const f = $$('button', lb), p = f[0], u = f[f.length-1];
+      if (e.shiftKey && document.activeElement === p) { e.preventDefault(); u.focus(); }
+      else if (!e.shiftKey && document.activeElement === u) { e.preventDefault(); p.focus(); }
+    }
+  });
+  let x0 = null;
+  lb.addEventListener('touchstart', e => x0 = e.touches[0].clientX, {passive:true});
+  lb.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 45) mostrar(atual + (dx < 0 ? 1 : -1)); x0 = null; });
+
+  /* Consulta de datas */
+  const ci = $('#checkin'), co = $('#checkout'), hs = $('#hospedes'), erro = $('#erro');
+  for (let i = 1; i <= C.hospedes; i++) hs.add(new Option(i === 1 ? '1 hóspede' : `${i} hóspedes`, i, false, i === Math.min(2, C.hospedes)));
+  const iso = d => new Date(d.getTime() - d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+  const br = s => s ? s.split('-').reverse().join('/') : '[data]';
+  const hoje = new Date();
+  ci.min = iso(hoje);
+  co.min = iso(new Date(hoje.getTime() + 864e5));
+  function mensagem(){
+    const q = +hs.value;
+    return `Olá! Tenho interesse em reservar o apartamento em São Miguel dos Milagres de ${br(ci.value)} a ${br(co.value)} para ${q} ${q === 1 ? 'pessoa' : 'pessoas'}.`;
+  }
+  function atualizar(){
+    if (ci.value) {
+      const min = new Date(ci.value + 'T12:00'); min.setDate(min.getDate() + 1);
+      co.min = iso(min);
+      if (co.value && co.value <= ci.value) co.value = '';
+    }
+    erro.textContent = '';
+  }
+  [ci, co, hs].forEach(el => el.addEventListener('change', atualizar));
+  atualizar();
+  $('#consulta').addEventListener('submit', e => {
+    e.preventDefault();
+    if (!ci.value || !co.value) { erro.textContent = 'Escolha as datas de check-in e check-out.'; (!ci.value ? ci : co).focus(); return; }
+    if (co.value <= ci.value) { erro.textContent = 'O check-out precisa ser depois do check-in.'; co.focus(); return; }
+    window.open(waLink(mensagem()), '_blank', 'noopener');
+  });
+})();
+</script>
+</body>
+</html>
