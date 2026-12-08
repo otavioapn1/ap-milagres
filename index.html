@@ -7,7 +7,36 @@
 <meta name="description" content="Casa Ceci - Milagres Beach: apartamento pé na areia no Milagres Beach Residence, com 2 quartos para até 6 hóspedes em São Miguel dos Milagres, Alagoas. Reserve direto pelo WhatsApp, sem taxa de plataforma.">
 <meta name="keywords" content="Casa Ceci, Milagres Beach, Milagres Beach Residence, aluguel por temporada São Miguel dos Milagres, apartamento São Miguel dos Milagres, Rota Ecológica dos Milagres, Alagoas">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<link rel="canonical" href="https://casacecimilagres.com/">
+<link rel="alternate" hreflang="pt-BR" href="https://casacecimilagres.com/">
+<link rel="alternate" hreflang="en" href="https://casacecimilagres.com/?lang=en">
+<link rel="alternate" hreflang="es" href="https://casacecimilagres.com/?lang=es">
+<link rel="alternate" hreflang="x-default" href="https://casacecimilagres.com/">
+<script>
+/* Idioma: ?lang=pt|en|es > escolha salva > idioma do navegador (robôs de busca ficam em PT) */
+(function(){
+  var ok = ['pt','en','es'], q = new URLSearchParams(location.search).get('lang'), salvo = null, L;
+  try { salvo = localStorage.getItem('idioma'); } catch(e){}
+  if (ok.indexOf(q) > -1) { L = q; try { localStorage.setItem('idioma', q); } catch(e){} }
+  else if (ok.indexOf(salvo) > -1) L = salvo;
+  else if (/bot|crawl|spider|slurp|google|bing|facebookexternalhit|whatsapp/i.test(navigator.userAgent)) L = 'pt';
+  else { var n = ((navigator.languages && navigator.languages[0]) || navigator.language || 'pt').toLowerCase(); L = n.indexOf('pt') === 0 ? 'pt' : n.indexOf('es') === 0 ? 'es' : 'en'; }
+  window.LANG = L;
+  var META = {
+    en: { lang:'en', title:'Casa Ceci - Milagres Beach | Vacation rental in São Miguel dos Milagres, Brazil',
+          desc:'Casa Ceci - Milagres Beach: beachfront apartment at Milagres Beach Residence, 2 bedrooms for up to 6 guests in São Miguel dos Milagres, Alagoas, Brazil. Book directly on WhatsApp, no platform fees.' },
+    es: { lang:'es', title:'Casa Ceci - Milagres Beach | Alquiler vacacional en São Miguel dos Milagres, Brasil',
+          desc:'Casa Ceci - Milagres Beach: apartamento frente al mar en el Milagres Beach Residence, 2 habitaciones para hasta 6 huéspedes en São Miguel dos Milagres, Alagoas, Brasil. Reserva directa por WhatsApp, sin comisiones de plataforma.' }
+  }[L];
+  var can = document.createElement('link'); can.rel = 'canonical';
+  can.href = 'https://casacecimilagres.com/' + (L === 'pt' ? '' : '?lang=' + L);
+  document.head.appendChild(can);
+  if (META) {
+    document.documentElement.lang = META.lang;
+    document.title = META.title;
+    var d = document.querySelector('meta[name="description"]'); if (d) d.content = META.desc;
+  }
+})();
+</script>
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Casa Ceci - Milagres Beach">
@@ -133,6 +162,216 @@ const CONFIG = {
   destacarTextosDeExemplo: true
 };
 </script>
+<script>
+/* =====================================================================
+   TRADUÇÕES — texto em português (exatamente como está na página) : [inglês, espanhol]
+   Ao mudar um texto em português, atualize a linha correspondente aqui.
+   ===================================================================== */
+const TRADUCOES = {
+  // Menu
+  "Pular para o conteúdo": ["Skip to content", "Saltar al contenido"],
+  "Início": ["Home", "Inicio"],
+  "O Apartamento": ["The Apartment", "El Apartamento"],
+  "Comodidades": ["Amenities", "Comodidades"],
+  "Localização": ["Location", "Ubicación"],
+  "Dúvidas": ["FAQ", "Preguntas"],
+  "Reservar": ["Book", "Reservar"],
+  "Reservar pelo WhatsApp": ["Book on WhatsApp", "Reservar por WhatsApp"],
+  "Abrir menu": ["Open menu", "Abrir menú"],
+
+  // Topo
+  "Pacote de Natal e Réveillon disponível": ["Christmas & New Year's package available", "Paquete de Navidad y Año Nuevo disponible"],
+  "Pacote Natal e Réveillon": ["Christmas & New Year", "Navidad y Año Nuevo"],
+  "Consultar": ["Ask us", "Consultar"],
+  "Olá! Tenho interesse no pacote de Natal e Réveillon no apartamento em São Miguel dos Milagres. Poderia me passar as datas e valores?":
+    ["Hi! I'm interested in the Christmas and New Year's package at the apartment in São Miguel dos Milagres. Could you send me the dates and prices?",
+     "¡Hola! Me interesa el paquete de Navidad y Año Nuevo en el apartamento de São Miguel dos Milagres. ¿Me podrían enviar las fechas y precios?"],
+  "Olá! Vi o site do apartamento em São Miguel dos Milagres e gostaria de mais informações.":
+    ["Hi! I saw the website of the apartment in São Miguel dos Milagres and would like more information.",
+     "¡Hola! Vi el sitio web del apartamento en São Miguel dos Milagres y me gustaría recibir más información."],
+  "Seu refúgio em São Miguel dos Milagres": ["Your getaway in São Miguel dos Milagres", "Tu refugio en São Miguel dos Milagres"],
+  "Apartamento com": ["Apartment with", "Apartamento con"],
+  "quartos para até": ["bedrooms for up to", "habitaciones para hasta"],
+  "hóspedes no": ["guests at", "huéspedes en el"],
+  ", condomínio pé na areia diante do mar mais calmo de Alagoas.": [", a beachfront condo facing the calmest sea in Alagoas.", ", condominio frente al mar ante las aguas más tranquilas de Alagoas."],
+  "Reserva direta, sem taxa de plataforma": ["Book direct, no platform fees", "Reserva directa, sin comisiones de plataforma"],
+  "Falando direto com a gente você não paga as taxas de serviço do Airbnb e do Booking.":
+    ["When you book directly with us, you skip the Airbnb and Booking service fees.",
+     "Al reservar directamente con nosotros, no pagas las tarifas de servicio de Airbnb ni de Booking."],
+
+  // Consulta de datas
+  "Consulte as datas": ["Check availability", "Consulta las fechas"],
+  "Escolha o período e consulte a disponibilidade e valores no nosso WhatsApp.":
+    ["Choose your dates and check availability and prices on our WhatsApp.",
+     "Elige el período y consulta disponibilidad y precios en nuestro WhatsApp."],
+  "Check-in": ["Check-in", "Llegada"],
+  "Check-out": ["Check-out", "Salida"],
+  "Hóspedes": ["Guests", "Huéspedes"],
+  "Consultar datas no WhatsApp": ["Check dates on WhatsApp", "Consultar fechas por WhatsApp"],
+  "Também estamos no": ["Also on", "También estamos en"],
+  "e no": ["and", "y en"],
+  "Escolha as datas de check-in e check-out.": ["Choose your check-in and check-out dates.", "Elige las fechas de llegada y salida."],
+  "O check-out precisa ser depois do check-in.": ["Check-out must be after check-in.", "La salida debe ser posterior a la llegada."],
+
+  // Destaques
+  "quartos": ["bedrooms", "habitaciones"],
+  "Até": ["Up to", "Hasta"],
+  "hóspedes": ["guests", "huéspedes"],
+  "Ar-condicionado": ["Air conditioning", "Aire acondicionado"],
+  "Pé na areia": ["Beachfront", "Frente al mar"],
+
+  // O apartamento
+  "Um apartamento para desacelerar": ["An apartment to slow down", "Un apartamento para desconectar"],
+  "Acorde com a brisa do mar, tome o café na varanda e esteja na areia em poucos minutos. O apartamento foi pensado para quem quer viver o ritmo tranquilo de São Miguel dos Milagres, com conforto de casa e tudo à mão.":
+    ["Wake up to the sea breeze, have breakfast on the balcony and be on the sand in minutes. The apartment was designed for those who want to enjoy the easygoing pace of São Miguel dos Milagres, with the comfort of home and everything within reach.",
+     "Despierta con la brisa del mar, desayuna en el balcón y llega a la arena en pocos minutos. El apartamento fue pensado para quienes quieren vivir el ritmo tranquilo de São Miguel dos Milagres, con la comodidad de casa y todo a mano."],
+  "São dois quartos climatizados, sala integrada à cozinha completa e uma varanda ampla com mesa para 6 pessoas e espaço de convivência, perfeita para o fim de tarde. Ideal para casais, famílias pequenas ou amigos.":
+    ["There are two air-conditioned bedrooms, a living room open to a fully equipped kitchen and a spacious balcony with a table for 6 and a lounge area, perfect for late afternoons. Ideal for couples, small families or friends.",
+     "Tiene dos habitaciones con aire acondicionado, sala integrada a la cocina completa y un amplio balcón con mesa para 6 personas y zona de estar, perfecto para el atardecer. Ideal para parejas, familias pequeñas o amigos."],
+  "Quarto 1 (suíte)": ["Bedroom 1 (en suite)", "Habitación 1 (suite)"],
+  "Cama queen, banheiro privativo, ar-condicionado, guarda-roupa e TV": ["Queen bed, private bathroom, air conditioning, wardrobe and TV", "Cama queen, baño privado, aire acondicionado, armario y TV"],
+  "Quarto 2": ["Bedroom 2", "Habitación 2"],
+  "Cama de casal, ar-condicionado, guarda-roupa e TV": ["Double bed, air conditioning, wardrobe and TV", "Cama doble, aire acondicionado, armario y TV"],
+  "Sala": ["Living room", "Sala"],
+  "Sofá-cama, smart TV e painel de madeira": ["Sofa bed, smart TV and wood-panel wall", "Sofá cama, smart TV y panel de madera"],
+  "Cozinha": ["Kitchen", "Cocina"],
+  "Geladeira, cooktop, forno, micro-ondas e utensílios": ["Fridge, cooktop, oven, microwave and kitchenware", "Refrigerador, placa de cocción, horno, microondas y utensilios"],
+  "Varanda": ["Balcony", "Balcón"],
+  "Ampla, com mesa para 6 pessoas e espaço de convivência": ["Spacious, with a table for 6 and a lounge area", "Amplio, con mesa para 6 personas y zona de estar"],
+  "Galeria de fotos": ["Photo gallery", "Galería de fotos"],
+  "Ampliar foto:": ["Enlarge photo:", "Ampliar foto:"],
+
+  // Fotos
+  "Sala de estar": ["Living room", "Sala de estar"],
+  "Mesa na varanda": ["Balcony table", "Mesa en el balcón"],
+  "Cozinha equipada": ["Equipped kitchen", "Cocina equipada"],
+  "Quarto de casal": ["Master bedroom", "Habitación principal"],
+  "Segundo quarto": ["Second bedroom", "Segunda habitación"],
+  "Quarto com TV": ["Bedroom with TV", "Habitación con TV"],
+  "Quarto com cortinas": ["Bedroom with curtains", "Habitación con cortinas"],
+  "Ambiente com sofá": ["Lounge with sofa", "Ambiente con sofá"],
+  "Banheiro": ["Bathroom", "Baño"],
+  "O condomínio à beira-mar": ["The beachfront condo", "El condominio frente al mar"],
+  "Vista aérea das piscinas": ["Aerial view of the pools", "Vista aérea de las piscinas"],
+  "Piscina principal": ["Main pool", "Piscina principal"],
+  "Piscinas e jardins": ["Pools and gardens", "Piscinas y jardines"],
+  "Espreguiçadeiras": ["Sun loungers", "Tumbonas"],
+  "Piscina infantil": ["Kids' pool", "Piscina infantil"],
+  "Entrada": ["Entrance", "Entrada"],
+  "Lago e gazebo": ["Pond and gazebo", "Lago y glorieta"],
+  "Espaço de convivência": ["Lounge area", "Zona de estar"],
+
+  // Comodidades
+  "O essencial para chegar e já se sentir de férias.": ["Everything you need to arrive and feel on vacation right away.", "Lo esencial para llegar y sentirte de vacaciones desde el primer momento."],
+  "Condomínio fechado à beira-mar no Centro de São Miguel dos Milagres, com arquitetura de formas suaves e materiais que conversam com a paisagem. Do portão você já está na areia, e a área de lazer completa garante dias tranquilos para todas as idades.":
+    ["A gated beachfront condo in downtown São Miguel dos Milagres, with soft architectural lines and materials that blend into the landscape. Step out of the gate and you're on the sand, and the full leisure area means relaxing days for all ages.",
+     "Condominio cerrado frente al mar en el centro de São Miguel dos Milagres, con arquitectura de formas suaves y materiales que dialogan con el paisaje. Al salir por el portón ya estás en la arena, y su completa área de ocio garantiza días tranquilos para todas las edades."],
+  "de frente para a praia": ["of beachfront", "frente a la playa"],
+  "piscinas, incluindo raia e infantil": ["pools, including a lap pool and a kids' pool", "piscinas, incluida una de nado y una infantil"],
+  "de segurança": ["security", "de seguridad"],
+  "Fotos do condomínio": ["Condo photos", "Fotos del condominio"],
+  "No apartamento": ["In the apartment", "En el apartamento"],
+  "Ar-condicionado nos quartos": ["Air conditioning in the bedrooms", "Aire acondicionado en las habitaciones"],
+  "Cozinha completa": ["Fully equipped kitchen", "Cocina completa"],
+  "Roupa de cama e banho": ["Bed linen and towels", "Ropa de cama y toallas"],
+  "Secador de cabelo": ["Hair dryer", "Secador de pelo"],
+  "Varanda mobiliada": ["Furnished balcony", "Balcón amueblado"],
+  "No condomínio": ["In the condo", "En el condominio"],
+  "Acesso direto à praia": ["Direct beach access", "Acceso directo a la playa"],
+  "Piscina adulto": ["Adult pool", "Piscina para adultos"],
+  "Piscina com raia": ["Lap pool", "Piscina con carril de nado"],
+  "Deck molhado": ["Wet deck", "Deck acuático"],
+  "Academia": ["Gym", "Gimnasio"],
+  "Salão de jogos": ["Game room", "Sala de juegos"],
+  "Playground": ["Playground", "Parque infantil"],
+  "Quadra de vôlei e beach tennis": ["Volleyball and beach tennis court", "Cancha de vóley y beach tennis"],
+  "Minicampo de futebol": ["Mini soccer field", "Minicancha de fútbol"],
+  "Gazebo e área verde": ["Gazebo and green area", "Glorieta y área verde"],
+  "Elevador": ["Elevator", "Ascensor"],
+  "Estacionamento": ["Parking", "Estacionamiento"],
+  "Segurança 24 horas": ["24-hour security", "Seguridad 24 horas"],
+
+  // Localização
+  "Na Rota Ecológica dos Milagres": ["On the Milagres Ecological Route", "En la Ruta Ecológica de los Milagres"],
+  "Mar calmo, piscinas naturais e coqueirais no litoral norte de Alagoas. Do apartamento até:":
+    ["Calm sea, natural pools and coconut groves on the north coast of Alagoas. From the apartment to:",
+     "Mar tranquilo, piscinas naturales y cocoteros en el litoral norte de Alagoas. Del apartamento a:"],
+  "Praia": ["Beach", "Playa"],
+  "Saída direta do condomínio para a areia": ["Direct access from the condo to the sand", "Salida directa del condominio a la arena"],
+  "1 min a pé": ["1 min walk", "1 min a pie"],
+  "Mercado": ["Grocery store", "Supermercado"],
+  "Compras do dia a dia": ["Everyday shopping", "Compras del día a día"],
+  "Restaurantes": ["Restaurants", "Restaurantes"],
+  "Frutos do mar e cozinha regional": ["Seafood and regional cuisine", "Mariscos y cocina regional"],
+  "Piscinas naturais": ["Natural pools", "Piscinas naturales"],
+  "Passeio de jangada, conforme a maré": ["Raft trip, depending on the tide", "Paseo en jangada, según la marea"],
+  "Uma das mais bonitas da região": ["One of the most beautiful in the region", "Una de las más bonitas de la región"],
+  "15 min de carro": ["15 min drive", "15 min en auto"],
+  "Aeroporto de Maceió": ["Maceió Airport", "Aeropuerto de Maceió"],
+  "1h40 de carro": ["1h40 drive", "1h40 en auto"],
+  "Como chegar": ["Get directions", "Cómo llegar"],
+  "Abrir no Google Maps": ["Open in Google Maps", "Abrir en Google Maps"],
+  "Mapa com a localização do Milagres Beach Residence": ["Map showing the location of Milagres Beach Residence", "Mapa con la ubicación del Milagres Beach Residence"],
+
+  // A região
+  "Conheça Milagres": ["Discover Milagres", "Conoce Milagres"],
+  "Vila de pescadores no coração da Rota Ecológica, com mar de águas mornas, coqueirais até onde a vista alcança e piscinas naturais que surgem na maré baixa.":
+    ["A fishing village at the heart of the Ecological Route, with warm water, coconut groves as far as the eye can see and natural pools that appear at low tide.",
+     "Pueblo de pescadores en el corazón de la Ruta Ecológica, con aguas tibias, cocoteros hasta donde alcanza la vista y piscinas naturales que aparecen con la marea baja."],
+  "Praia de Porto da Rua": ["Porto da Rua Beach", "Playa de Porto da Rua"],
+  "Piscinas naturais na maré baixa": ["Natural pools at low tide", "Piscinas naturales con la marea baja"],
+  "Capela dos Milagres": ["Milagres Chapel", "Capilla de los Milagres"],
+  "Mar verde-água e coqueiros": ["Turquoise sea and coconut palms", "Mar verde agua y cocoteros"],
+  "Jangadas na maré baixa": ["Rafts at low tide", "Jangadas con la marea baja"],
+  "Foto:": ["Photo:", "Foto:"],
+  "Vista aérea da Praia de Porto da Rua com barcos no mar turquesa": ["Aerial view of Porto da Rua Beach with boats on the turquoise sea", "Vista aérea de la Playa de Porto da Rua con barcos en el mar turquesa"],
+  "Recifes expostos na maré baixa formando piscinas naturais": ["Reefs exposed at low tide forming natural pools", "Arrecifes expuestos con la marea baja formando piscinas naturales"],
+  "Capela branca entre coqueiros ao entardecer": ["White chapel among coconut palms at sunset", "Capilla blanca entre cocoteros al atardecer"],
+  "Coqueiro inclinado sobre o mar verde-água": ["Coconut palm leaning over the turquoise sea", "Cocotero inclinado sobre el mar verde agua"],
+  "Jangada na areia com o mar raso ao fundo": ["Raft on the sand with the shallow sea behind", "Jangada en la arena con el mar poco profundo al fondo"],
+  "Praia deserta com coqueiral e mar calmo": ["Deserted beach with coconut grove and calm sea", "Playa desierta con cocotal y mar tranquilo"],
+
+  // Dúvidas
+  "Dúvidas frequentes": ["Frequently asked questions", "Preguntas frecuentes"],
+  "Não encontrou o que procurava?": ["Didn't find what you were looking for?", "¿No encontraste lo que buscabas?"],
+  "Fale com a gente no WhatsApp": ["Message us on WhatsApp", "Escríbenos por WhatsApp"],
+  "Qual o horário de check-in e check-out?": ["What are the check-in and check-out times?", "¿Cuál es el horario de check-in y check-out?"],
+  "Check-in a partir das 14h e check-out até as 11h. Se precisar de outro horário, consulte a disponibilidade.":
+    ["Check-in from 2 pm and check-out by 11 am. If you need a different time, ask us about availability.",
+     "Check-in a partir de las 14 h y check-out hasta las 11 h. Si necesitas otro horario, consulta la disponibilidad."],
+  "Quantas pessoas o apartamento acomoda?": ["How many people does the apartment sleep?", "¿Cuántas personas caben en el apartamento?"],
+  "hóspedes, distribuídos em": ["guests, across", "huéspedes, distribuidos en"],
+  "quartos.": ["bedrooms.", "habitaciones."],
+  "Crianças de até 2 anos não contam na capacidade.": ["Children under 2 don't count toward capacity.", "Los niños de hasta 2 años no cuentan en la capacidad."],
+  "Posso levar meu pet?": ["Can I bring my pet?", "¿Puedo llevar a mi mascota?"],
+  "Aceitamos pets de pequeno porte mediante consulta prévia. Fale com a gente antes de reservar.":
+    ["Small pets are welcome upon prior request. Please contact us before booking.",
+     "Aceptamos mascotas pequeñas previa consulta. Escríbenos antes de reservar."],
+  "Existe taxa de limpeza?": ["Is there a cleaning fee?", "¿Hay tarifa de limpieza?"],
+  "Sim, cobramos uma taxa única de limpeza de R$ 290 por estadia, informada junto com o orçamento.":
+    ["Yes, there is a one-time cleaning fee of R$ 290 per stay, included in your quote.",
+     "Sí, cobramos una tarifa única de limpieza de R$ 290 por estadía, informada junto con el presupuesto."],
+  "Qual a política de cancelamento?": ["What is the cancellation policy?", "¿Cuál es la política de cancelación?"],
+  "Cancelamentos com até 30 dias de antecedência têm reembolso integral. Entre 30 e 7 dias, reembolso de 50%. Com menos de 7 dias, não há reembolso.":
+    ["Cancellations made at least 30 days in advance get a full refund. Between 30 and 7 days, a 50% refund. Less than 7 days before, no refund.",
+     "Las cancelaciones con al menos 30 días de anticipación tienen reembolso total. Entre 30 y 7 días, reembolso del 50%. Con menos de 7 días, no hay reembolso."],
+  "Qual a voltagem das tomadas?": ["What is the outlet voltage?", "¿Cuál es el voltaje de los enchufes?"],
+  "A voltagem em São Miguel dos Milagres é 220V. Confira seus aparelhos antes de ligar.":
+    ["The voltage in São Miguel dos Milagres is 220V. Check your devices before plugging them in.",
+     "El voltaje en São Miguel dos Milagres es de 220 V. Revisa tus aparatos antes de conectarlos."],
+
+  // Rodapé e outros
+  "Apartamento por temporada no": ["Vacation rental apartment at", "Apartamento de alquiler vacacional en el"],
+  ", em São Miguel dos Milagres, Alagoas.": [", in São Miguel dos Milagres, Alagoas, Brazil.", ", en São Miguel dos Milagres, Alagoas, Brasil."],
+  "Contato": ["Contact", "Contacto"],
+  "Também estamos em": ["Also on", "También estamos en"],
+  "Conversar no WhatsApp": ["Chat on WhatsApp", "Chatear por WhatsApp"],
+  "Foto ampliada": ["Enlarged photo", "Foto ampliada"],
+  "Fechar": ["Close", "Cerrar"],
+  "Foto anterior": ["Previous photo", "Foto anterior"],
+  "Próxima foto": ["Next photo", "Foto siguiente"]
+};
+</script>
 
 <style>
 :root{
@@ -224,6 +463,20 @@ body.mostrar-exemplos .ph-bloco{outline:2px dashed rgba(242,107,91,.55);outline-
 .selo-festas svg{width:20px;height:20px;flex:none;color:#FFD08A;animation:cintilar 2.6s ease-in-out infinite}
 .selo-festas .acao{background:var(--coral);color:#fff;padding:6px 12px;border-radius:999px;font-size:.85rem;box-shadow:0 4px 14px -4px rgba(242,107,91,.9)}
 .selo-festas .curto{display:none}
+/* Seletor de idioma */
+.idioma{position:relative;flex:none}
+.idioma summary{list-style:none;display:flex;align-items:center;gap:6px;height:42px;padding:0 12px;border-radius:999px;border:1px solid rgba(8,52,74,.18);cursor:pointer;font-size:.88rem;font-weight:600;letter-spacing:.02em;color:var(--abismo);user-select:none;transition:background .2s,border-color .2s}
+.idioma summary::-webkit-details-marker{display:none}
+.idioma summary svg{width:18px;height:18px}
+.idioma summary:hover{background:rgba(8,52,74,.06)}
+.nav:not(.solid) .idioma summary{color:#fff;border-color:rgba(255,255,255,.45)}
+.nav:not(.solid) .idioma summary:hover{background:rgba(255,255,255,.12)}
+.idioma ul{position:absolute;right:0;top:calc(100% + 8px);min-width:150px;list-style:none;margin:0;padding:6px;background:var(--areia-clara);border-radius:14px;box-shadow:0 18px 40px -16px rgba(8,52,74,.45);z-index:60}
+.idioma a{display:block;padding:10px 12px;border-radius:9px;text-decoration:none;color:var(--abismo);font-size:.95rem;font-weight:500}
+.idioma a:hover{background:rgba(8,52,74,.07)}
+.idioma a[aria-current]{background:rgba(242,107,91,.14);font-weight:600}
+@media (max-width:860px){.nav .idioma{margin-left:auto}.nav .idioma+.btn-sm{margin-left:0}.idioma summary{padding:0 10px}}
+@media (max-width:430px){.nav .btn-sm .txt{display:none}.nav .btn-sm{width:42px;padding:0}.idioma summary svg{display:none}.idioma summary{padding:0 12px}}
 @keyframes brilho-selo{0%,100%{box-shadow:0 0 0 0 rgba(242,107,91,0),0 10px 30px -14px rgba(242,107,91,.9)}50%{box-shadow:0 0 22px 2px rgba(242,107,91,.55),0 10px 30px -14px rgba(242,107,91,.9)}}
 @keyframes onda-selo{0%{transform:scale(1);opacity:.75}70%,100%{transform:scale(1.12,1.45);opacity:0}}
 @keyframes cintilar{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.2) rotate(18deg)}}
@@ -257,6 +510,8 @@ body.mostrar-exemplos .ph-bloco{outline:2px dashed rgba(242,107,91,.55);outline-
 .destaques ul{list-style:none;margin:0;padding:22px 12px;display:grid;grid-template-columns:repeat(5,1fr);background:var(--areia-clara);border-radius:var(--r-l);box-shadow:0 24px 50px -28px rgba(8,52,74,.45)}
 .destaques li{display:flex;align-items:center;justify-content:center;gap:12px;padding:6px 10px;font-weight:600;font-size:.98rem;line-height:1.25}
 .destaques li+li{border-left:1px solid var(--duna)}
+.destaques li{min-width:0}
+@media (max-width:400px){.destaques li{gap:8px;padding:10px 8px;font-size:.92rem}.destaques svg{width:26px;height:26px}}
 .destaques svg{width:30px;height:30px;flex:none;color:var(--lagoa)}
 @media (max-width:860px){
   .destaques ul{grid-template-columns:repeat(2,1fr);row-gap:6px;padding:16px 8px}
@@ -482,6 +737,14 @@ body.mostrar-exemplos .ph-bloco{outline:2px dashed rgba(242,107,91,.55);outline-
       <li><a href="#localizacao">Localização</a></li>
       <li><a href="#duvidas">Dúvidas</a></li>
     </ul>
+    <details class="idioma" id="idioma">
+      <summary aria-label="Idioma / Language / Idioma"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span class="idioma-atual">PT</span></summary>
+      <ul>
+        <li><a href="?lang=pt" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a></li>
+        <li><a href="?lang=en" hreflang="en" lang="en" data-lang="en">English</a></li>
+        <li><a href="?lang=es" hreflang="es" lang="es" data-lang="es">Español</a></li>
+      </ul>
+    </details>
     <a class="btn btn-sm" data-wa href="#" target="_blank" rel="noopener" aria-label="Reservar pelo WhatsApp">
       <svg aria-hidden="true"><use href="#i-wa"/></svg><span class="txt">Reservar</span>
     </a>
@@ -770,6 +1033,24 @@ body.mostrar-exemplos .ph-bloco{outline:2px dashed rgba(242,107,91,.55);outline-
   const $ = (s, el=document) => el.querySelector(s);
   const $$ = (s, el=document) => [...el.querySelectorAll(s)];
   const waLink = msg => `https://wa.me/${C.whatsapp}?text=${encodeURIComponent(msg)}`;
+  /* Tradução */
+  const L = window.LANG || 'pt', LI = {en:0, es:1}[L];
+  const T = s => { if (LI === undefined || !s) return s; const v = TRADUCOES[s.replace(/\s+/g,' ').trim()]; return v ? v[LI] : s; };
+  function traduzirPagina(){
+    if (LI === undefined) return;
+    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentNode.closest('script,style,svg') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+    for (let n; (n = w.nextNode());) {
+      const raw = n.nodeValue, k = raw.replace(/\s+/g,' ').trim(), v = k && TRADUCOES[k];
+      if (v) n.nodeValue = raw.match(/^\s*/)[0] + v[LI] + raw.match(/\s*$/)[0];
+    }
+    $$('[alt],[aria-label],[title]').forEach(el => ['alt','aria-label','title'].forEach(a => { const v = el.getAttribute(a); if (v && TRADUCOES[v.trim()]) el.setAttribute(a, TRADUCOES[v.trim()][LI]); }));
+  }
+  /* Seletor de idioma */
+  const sel = $('#idioma');
+  $('.idioma-atual', sel).textContent = L.toUpperCase();
+  $$('a[data-lang]', sel).forEach(a => { if (a.dataset.lang === L) a.setAttribute('aria-current', 'true'); });
+  document.addEventListener('click', e => { if (sel.open && !sel.contains(e.target)) sel.open = false; });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && sel.open) { sel.open = false; $('summary', sel).focus(); } });
 
   if (C.destacarTextosDeExemplo) document.body.classList.add('mostrar-exemplos');
 
@@ -783,7 +1064,7 @@ body.mostrar-exemplos .ph-bloco{outline:2px dashed rgba(242,107,91,.55);outline-
     const a = document.createElement('span'); a.textContent = principal; el.appendChild(a);
     if (resto.length) { const b = document.createElement('span'); b.className = 'marca-sub'; b.textContent = resto.join(' - '); el.appendChild(b); }
   });
-  $$('[data-wa]').forEach(a => a.href = waLink(C.mensagemPadrao));
+  $$('[data-wa]').forEach(a => a.href = waLink(T(C.mensagemPadrao)));
   $$('[data-airbnb]').forEach(a => a.href = C.airbnb);
   $$('[data-booking]').forEach(a => a.href = C.booking);
 
@@ -795,10 +1076,10 @@ body.mostrar-exemplos .ph-bloco{outline:2px dashed rgba(242,107,91,.55);outline-
   /* Selo de destaque no topo */
   const D = C.destaqueTopo, sf = $('#selo-festas');
   if (D && D.ativo) {
-    $('.longo', sf).textContent = D.texto;
-    $('.curto', sf).textContent = D.textoCurto || D.texto;
-    $('.acao', sf).textContent = D.acao;
-    sf.href = waLink(D.mensagem);
+    $('.longo', sf).textContent = T(D.texto);
+    $('.curto', sf).textContent = T(D.textoCurto || D.texto);
+    $('.acao', sf).textContent = T(D.acao);
+    sf.href = waLink(T(D.mensagem));
     sf.hidden = false;
   } else sf.remove();
 
@@ -823,14 +1104,14 @@ body.mostrar-exemplos .ph-bloco{outline:2px dashed rgba(242,107,91,.55);outline-
   const gal = $('#galeria');
   const tons = [192, 28, 205, 175, 18, 200, 185, 38, 210, 170];
   const midia = (f, i) => f.src
-    ? `<img src="${f.src}" alt="${f.legenda}" loading="lazy">`
+    ? `<img src="${f.src}" alt="${T(f.legenda)}" loading="lazy">`
     : `<div class="foto-ex" style="--h:${tons[i % tons.length]}" role="img" aria-label="${f.legenda} (foto de exemplo)"><svg aria-hidden="true"><use href="#i-foto"/></svg></div>`;
   function montarGaleria(el, lista){
     lista.forEach((f, i) => {
       const b = document.createElement('button');
       b.type = 'button';
-      b.setAttribute('aria-label', `Ampliar foto: ${f.legenda}`);
-      b.innerHTML = `<figure style="margin:0;height:100%">${midia(f, i)}<figcaption class="${f.src ? '' : 'ph'}">${f.legenda}</figcaption></figure>`;
+      b.setAttribute('aria-label', `${T('Ampliar foto:')} ${T(f.legenda)}`);
+      b.innerHTML = `<figure style="margin:0;height:100%">${midia(f, i)}<figcaption class="${f.src ? '' : 'ph'}">${T(f.legenda)}</figcaption></figure>`;
       b.addEventListener('click', () => abrir(lista, i));
       el.appendChild(b);
     });
@@ -844,7 +1125,7 @@ body.mostrar-exemplos .ph-bloco{outline:2px dashed rgba(242,107,91,.55);outline-
   function mostrar(i){
     atual = (i + lista.length) % lista.length;
     const f = lista[atual];
-    lbm.innerHTML = midia(f, atual).replace(' loading="lazy"','') + `<div class="lb-leg">${f.legenda} <span style="opacity:.6">(${atual+1} de ${lista.length})</span></div>`;
+    lbm.innerHTML = midia(f, atual).replace(' loading="lazy"','') + `<div class="lb-leg">${T(f.legenda)} <span style="opacity:.6">(${atual+1} ${L === 'en' ? 'of' : 'de'} ${lista.length})</span></div>`;
   }
   function abrir(l, i){ lista = l; origem = document.activeElement; mostrar(i); lb.hidden = false; lb.classList.add('aberto'); document.body.style.overflow = 'hidden'; $('#lb-fechar').focus(); }
   function fechar(){ lb.classList.remove('aberto'); lb.hidden = true; document.body.style.overflow = ''; origem && origem.focus(); }
@@ -869,15 +1150,19 @@ body.mostrar-exemplos .ph-bloco{outline:2px dashed rgba(242,107,91,.55);outline-
 
   /* Consulta de datas */
   const ci = $('#checkin'), co = $('#checkout'), hs = $('#hospedes'), erro = $('#erro');
-  for (let i = 1; i <= C.hospedes; i++) hs.add(new Option(i === 1 ? '1 hóspede' : `${i} hóspedes`, i, false, i === Math.min(2, C.hospedes)));
+  const rotHosp = {pt:['hóspede','hóspedes'], en:['guest','guests'], es:['huésped','huéspedes']}[L];
+  for (let i = 1; i <= C.hospedes; i++) hs.add(new Option(`${i} ${rotHosp[i === 1 ? 0 : 1]}`, i, false, i === Math.min(2, C.hospedes)));
   const iso = d => new Date(d.getTime() - d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
-  const br = s => s ? s.split('-').reverse().join('/') : '[data]';
+  const br = s => !s ? '[data]' : L === 'en' ? new Date(s + 'T12:00').toLocaleDateString('en-US', {month:'short', day:'numeric', year:'numeric'}) : s.split('-').reverse().join('/');
   const hoje = new Date();
   ci.min = iso(hoje);
   co.min = iso(new Date(hoje.getTime() + 864e5));
   function mensagem(){
     const q = +hs.value;
-    return `Olá! Tenho interesse em reservar o apartamento em São Miguel dos Milagres de ${br(ci.value)} a ${br(co.value)} para ${q} ${q === 1 ? 'pessoa' : 'pessoas'}.`;
+    const a = br(ci.value), b = br(co.value);
+    if (L === 'en') return `Hi! I'm interested in booking the apartment in São Miguel dos Milagres from ${a} to ${b} for ${q} ${q === 1 ? 'guest' : 'guests'}.`;
+    if (L === 'es') return `¡Hola! Me interesa reservar el apartamento en São Miguel dos Milagres del ${a} al ${b} para ${q} ${q === 1 ? 'persona' : 'personas'}.`;
+    return `Olá! Tenho interesse em reservar o apartamento em São Miguel dos Milagres de ${a} a ${b} para ${q} ${q === 1 ? 'pessoa' : 'pessoas'}.`;
   }
   function atualizar(){
     if (ci.value) {
@@ -891,10 +1176,12 @@ body.mostrar-exemplos .ph-bloco{outline:2px dashed rgba(242,107,91,.55);outline-
   atualizar();
   $('#consulta').addEventListener('submit', e => {
     e.preventDefault();
-    if (!ci.value || !co.value) { erro.textContent = 'Escolha as datas de check-in e check-out.'; (!ci.value ? ci : co).focus(); return; }
-    if (co.value <= ci.value) { erro.textContent = 'O check-out precisa ser depois do check-in.'; co.focus(); return; }
+    if (!ci.value || !co.value) { erro.textContent = T('Escolha as datas de check-in e check-out.'); (!ci.value ? ci : co).focus(); return; }
+    if (co.value <= ci.value) { erro.textContent = T('O check-out precisa ser depois do check-in.'); co.focus(); return; }
     window.open(waLink(mensagem()), '_blank', 'noopener');
   });
+
+  traduzirPagina();
 })();
 </script>
 </body>
