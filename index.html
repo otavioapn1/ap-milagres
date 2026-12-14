@@ -134,20 +134,11 @@ const CONFIG = {
   // "src" = foto em alta (abre ampliada); "mini" = versão leve usada na grade.
   fotos: [
     { src: "midia/apto/varanda.jpg", mini: "midia/apto/mini/varanda.jpg", legenda: "Varanda com mesa e lounge" },
-    { src: "midia/apto/sala-tv.jpg", mini: "midia/apto/mini/sala-tv.jpg", legenda: "Sala de estar" },
-    { src: "midia/apto/sala-sofa-cama.jpg", mini: "midia/apto/mini/sala-sofa-cama.jpg", legenda: "Sofá-cama" },
-    { src: "midia/apto/sala.jpg", mini: "midia/apto/mini/sala.jpg", legenda: "Sala integrada" },
-    { src: "midia/apto/varanda-mesa.jpg", mini: "midia/apto/mini/varanda-mesa.jpg", legenda: "Mesa na varanda" },
+    { src: "midia/apto/sala.jpg", mini: "midia/apto/mini/sala.jpg", legenda: "Sala de estar" },
     { src: "midia/apto/cozinha.jpg", mini: "midia/apto/mini/cozinha.jpg", legenda: "Cozinha equipada" },
     { src: "midia/apto/suite.jpg", mini: "midia/apto/mini/suite.jpg", legenda: "Suíte" },
-    { src: "midia/apto/suite-tv.jpg", mini: "midia/apto/mini/suite-tv.jpg", legenda: "Suíte com TV e guarda-roupa" },
-    { src: "midia/apto/suite-cama.jpg", mini: "midia/apto/mini/suite-cama.jpg", legenda: "Cama queen da suíte" },
-    { src: "midia/apto/suite-escrivaninha.jpg", mini: "midia/apto/mini/suite-escrivaninha.jpg", legenda: "Escrivaninha da suíte" },
-    { src: "midia/apto/varanda-lounge.jpg", mini: "midia/apto/mini/varanda-lounge.jpg", legenda: "Lounge da varanda" },
     { src: "midia/apto/quarto-2.jpg", mini: "midia/apto/mini/quarto-2.jpg", legenda: "Segundo quarto" },
-    { src: "midia/apto/quarto-2-tv.jpg", mini: "midia/apto/mini/quarto-2-tv.jpg", legenda: "Segundo quarto com TV" },
-    { src: "midia/apto/hall.jpg", mini: "midia/apto/mini/hall.jpg", legenda: "Hall de entrada" },
-    { src: "midia/apto/banheiro.jpg", mini: "midia/apto/mini/banheiro.jpg", legenda: "Banheiro" }
+    { src: "midia/apto/hall.jpg", mini: "midia/apto/mini/hall.jpg", legenda: "Hall de entrada" }
   ],
 
   // Fotos do condomínio (áreas comuns)
@@ -553,7 +544,7 @@ body.mostrar-exemplos .ph-bloco{outline:2px dashed rgba(242,107,91,.55);outline-
 .comodos span{color:#3d5f6d;font-size:.98rem}
 @media (max-width:860px){.apto-grid{grid-template-columns:1fr}}
 
-.galeria{margin-top:clamp(48px,7vw,80px);display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.galeria{margin-top:clamp(48px,7vw,80px);display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .galeria button{position:relative;aspect-ratio:3/4;padding:0;border:0;border-radius:var(--r-m);overflow:hidden;cursor:zoom-in;background:var(--duna)}
 .galeria img,.galeria .foto-ex{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .galeria button:hover img,.galeria button:hover .foto-ex{transform:scale(1.04)}
