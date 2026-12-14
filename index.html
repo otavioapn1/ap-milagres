@@ -59,9 +59,9 @@
   "telephone": "+55 82 99839-0806",
   "image": [
     "https://casacecimilagres.com/midia/condominio/aerea-praia.jpg",
-    "https://casacecimilagres.com/midia/apto/varanda-lounge.jpg",
+    "https://casacecimilagres.com/midia/apto/varanda.jpg",
     "https://casacecimilagres.com/midia/apto/sala.jpg",
-    "https://casacecimilagres.com/midia/apto/quarto-1.jpg",
+    "https://casacecimilagres.com/midia/apto/suite.jpg",
     "https://casacecimilagres.com/midia/condominio/piscina-principal.jpg"
   ],
   "address": {
@@ -131,17 +131,23 @@ const CONFIG = {
 
   // Fotos da galeria (6 a 10). Coloque os arquivos na mesma pasta do site e
   // preencha "src". Enquanto "src" estiver vazio, aparece uma ilustração de exemplo.
+  // "src" = foto em alta (abre ampliada); "mini" = versão leve usada na grade.
   fotos: [
-    { src: "midia/apto/varanda-lounge.jpg",  legenda: "Varanda" },
-    { src: "midia/apto/sala.jpg",            legenda: "Sala de estar" },
-    { src: "midia/apto/varanda-mesa.jpg",    legenda: "Mesa na varanda" },
-    { src: "midia/apto/cozinha.jpg",         legenda: "Cozinha equipada" },
-    { src: "midia/apto/quarto-1.jpg",        legenda: "Quarto de casal" },
-    { src: "midia/apto/quarto-2.jpg",        legenda: "Segundo quarto" },
-    { src: "midia/apto/quarto-2b.jpg",       legenda: "Quarto com TV" },
-    { src: "midia/apto/quarto-cortinas.jpg", legenda: "Quarto com cortinas" },
-    { src: "midia/apto/sala-sofa.jpg",       legenda: "Ambiente com sofá" },
-    { src: "midia/apto/banheiro.jpg",        legenda: "Banheiro" }
+    { src: "midia/apto/varanda.jpg", mini: "midia/apto/mini/varanda.jpg", legenda: "Varanda com mesa e lounge" },
+    { src: "midia/apto/sala-tv.jpg", mini: "midia/apto/mini/sala-tv.jpg", legenda: "Sala de estar" },
+    { src: "midia/apto/sala-sofa-cama.jpg", mini: "midia/apto/mini/sala-sofa-cama.jpg", legenda: "Sofá-cama" },
+    { src: "midia/apto/sala.jpg", mini: "midia/apto/mini/sala.jpg", legenda: "Sala integrada" },
+    { src: "midia/apto/varanda-mesa.jpg", mini: "midia/apto/mini/varanda-mesa.jpg", legenda: "Mesa na varanda" },
+    { src: "midia/apto/cozinha.jpg", mini: "midia/apto/mini/cozinha.jpg", legenda: "Cozinha equipada" },
+    { src: "midia/apto/suite.jpg", mini: "midia/apto/mini/suite.jpg", legenda: "Suíte" },
+    { src: "midia/apto/suite-tv.jpg", mini: "midia/apto/mini/suite-tv.jpg", legenda: "Suíte com TV e guarda-roupa" },
+    { src: "midia/apto/suite-cama.jpg", mini: "midia/apto/mini/suite-cama.jpg", legenda: "Cama queen da suíte" },
+    { src: "midia/apto/suite-escrivaninha.jpg", mini: "midia/apto/mini/suite-escrivaninha.jpg", legenda: "Escrivaninha da suíte" },
+    { src: "midia/apto/varanda-lounge.jpg", mini: "midia/apto/mini/varanda-lounge.jpg", legenda: "Lounge da varanda" },
+    { src: "midia/apto/quarto-2.jpg", mini: "midia/apto/mini/quarto-2.jpg", legenda: "Segundo quarto" },
+    { src: "midia/apto/quarto-2-tv.jpg", mini: "midia/apto/mini/quarto-2-tv.jpg", legenda: "Segundo quarto com TV" },
+    { src: "midia/apto/hall.jpg", mini: "midia/apto/mini/hall.jpg", legenda: "Hall de entrada" },
+    { src: "midia/apto/banheiro.jpg", mini: "midia/apto/mini/banheiro.jpg", legenda: "Banheiro" }
   ],
 
   // Fotos do condomínio (áreas comuns)
@@ -242,6 +248,16 @@ const TRADUCOES = {
   "Ampliar foto:": ["Enlarge photo:", "Ampliar foto:"],
 
   // Fotos
+  "Varanda com mesa e lounge": ["Balcony with dining table and lounge", "Balcón con mesa y lounge"],
+  "Sofá-cama": ["Sofa bed", "Sofá cama"],
+  "Sala integrada": ["Open-plan living room", "Sala integrada"],
+  "Suíte": ["Master suite", "Suite"],
+  "Suíte com TV e guarda-roupa": ["Suite with TV and wardrobe", "Suite con TV y armario"],
+  "Cama queen da suíte": ["Suite queen bed", "Cama queen de la suite"],
+  "Escrivaninha da suíte": ["Suite desk", "Escritorio de la suite"],
+  "Lounge da varanda": ["Balcony lounge", "Lounge del balcón"],
+  "Segundo quarto com TV": ["Second bedroom with TV", "Segunda habitación con TV"],
+  "Hall de entrada": ["Entrance hall", "Recibidor"],
   "Sala de estar": ["Living room", "Sala de estar"],
   "Mesa na varanda": ["Balcony table", "Mesa en el balcón"],
   "Cozinha equipada": ["Equipped kitchen", "Cocina equipada"],
@@ -543,7 +559,7 @@ body.mostrar-exemplos .ph-bloco{outline:2px dashed rgba(242,107,91,.55);outline-
 .galeria button:hover img,.galeria button:hover .foto-ex{transform:scale(1.04)}
 .galeria figcaption{position:absolute;left:10px;bottom:10px;background:rgba(252,246,234,.92);color:var(--abismo);font-size:.82rem;font-weight:600;padding:5px 11px;border-radius:999px}
 @media (max-width:860px){.galeria{grid-template-columns:repeat(3,1fr);gap:10px}}
-@media (max-width:560px){.galeria{grid-template-columns:repeat(2,1fr);gap:8px}}
+@media (max-width:560px){.galeria{grid-template-columns:repeat(2,1fr);gap:8px}.galeria button:last-child:nth-child(odd){grid-column:1/-1;aspect-ratio:4/3}}
 .foto-ex{display:grid;place-items:center;color:rgba(255,255,255,.9);font:600 .85rem var(--sans);
   background:
     radial-gradient(ellipse 60% 40% at 70% 30%,rgba(255,255,255,.35),transparent 70%),
@@ -1103,8 +1119,8 @@ body.mostrar-exemplos .ph-bloco{outline:2px dashed rgba(242,107,91,.55);outline-
   /* Galeria */
   const gal = $('#galeria');
   const tons = [192, 28, 205, 175, 18, 200, 185, 38, 210, 170];
-  const midia = (f, i) => f.src
-    ? `<img src="${f.src}" alt="${T(f.legenda)}" loading="lazy">`
+  const midia = (f, i, grande) => f.src
+    ? `<img src="${grande ? f.src : (f.mini || f.src)}" alt="${T(f.legenda)}" loading="lazy" decoding="async">`
     : `<div class="foto-ex" style="--h:${tons[i % tons.length]}" role="img" aria-label="${f.legenda} (foto de exemplo)"><svg aria-hidden="true"><use href="#i-foto"/></svg></div>`;
   function montarGaleria(el, lista){
     lista.forEach((f, i) => {
@@ -1125,7 +1141,7 @@ body.mostrar-exemplos .ph-bloco{outline:2px dashed rgba(242,107,91,.55);outline-
   function mostrar(i){
     atual = (i + lista.length) % lista.length;
     const f = lista[atual];
-    lbm.innerHTML = midia(f, atual).replace(' loading="lazy"','') + `<div class="lb-leg">${T(f.legenda)} <span style="opacity:.6">(${atual+1} ${L === 'en' ? 'of' : 'de'} ${lista.length})</span></div>`;
+    lbm.innerHTML = midia(f, atual, true).replace(' loading="lazy"','') + `<div class="lb-leg">${T(f.legenda)} <span style="opacity:.6">(${atual+1} ${L === 'en' ? 'of' : 'de'} ${lista.length})</span></div>`;
   }
   function abrir(l, i){ lista = l; origem = document.activeElement; mostrar(i); lb.hidden = false; lb.classList.add('aberto'); document.body.style.overflow = 'hidden'; $('#lb-fechar').focus(); }
   function fechar(){ lb.classList.remove('aberto'); lb.hidden = true; document.body.style.overflow = ''; origem && origem.focus(); }
