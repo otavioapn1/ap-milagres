@@ -63,7 +63,11 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.pathname === '/api/ocupado') {
-      try { return await ocupado(env, ctx); }
+      try {
+        // o cache de 15 min fica só no servidor; o navegador sempre pergunta de novo
+        const r = await ocupado(env, ctx);
+        return new Response(r.body, { headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' } });
+      }
       catch (e) { return new Response(JSON.stringify({ ocupado: [], erro: true }), { status: 200, headers: { 'Content-Type': 'application/json' } }); }
     }
     return env.ASSETS.fetch(request);

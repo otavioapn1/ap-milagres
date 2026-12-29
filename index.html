@@ -1307,7 +1307,7 @@ body.mostrar-exemplos .ph-bloco{outline:2px dashed rgba(242,107,91,.55);outline-
   addEventListener('keydown', e => { if (e.key === 'Escape' && !cal.hidden) { fecharCal(); (modo === 'in' ? btnIn : btnOut).focus(); } });
   hs.addEventListener('change', () => { erro.textContent = ''; });
   mostrarCampos();
-  fetch('/api/ocupado').then(r => r.ok ? r.json() : null).then(j => {
+  fetch('/api/ocupado', {cache:'no-store'}).then(r => r.ok ? r.json() : null).then(j => {
     if (!j || !j.fontes) return;
     ocupado = j.ocupado || [];
     $('#cal-ocup').hidden = false;
