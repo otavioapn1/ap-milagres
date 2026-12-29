@@ -219,9 +219,10 @@ const TRADUCOES = {
   "Escolha as datas de check-in e check-out.": ["Choose your check-in and check-out dates.", "Elige las fechas de llegada y salida."],
   "O check-out precisa ser depois do check-in.": ["Check-out must be after check-in.", "La salida debe ser posterior a la llegada."],
   "Essas datas já estão reservadas. Escolha outro período.": ["Those dates are already booked. Please choose other dates.", "Esas fechas ya están reservadas. Elige otro período."],
-  "Ver datas disponíveis": ["See available dates", "Ver fechas disponibles"],
   "Ocupado": ["Booked", "Ocupado"],
-  "Toque na entrada e depois na saída.": ["Tap your check-in, then your check-out.", "Toca la llegada y luego la salida."],
+  "Escolha a data": ["Select date", "Elige la fecha"],
+  "Escolha a data de entrada.": ["Select your check-in date.", "Elige la fecha de llegada."],
+  "Agora escolha a data de saída.": ["Now select your check-out date.", "Ahora elige la fecha de salida."],
   "Mês anterior": ["Previous month", "Mes anterior"],
   "Próximo mês": ["Next month", "Mes siguiente"],
 
@@ -654,7 +655,7 @@ body.mostrar-exemplos .ph-bloco{outline:2px dashed rgba(242,107,91,.55);outline-
 .form{background:var(--areia-clara);color:var(--abismo);border-radius:var(--r-l);padding:clamp(24px,4vw,40px);box-shadow:0 30px 60px -30px rgba(0,0,0,.5)}
 .campos{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .campo{display:flex;flex-direction:column;gap:6px}
-.campo.cheio{grid-column:1/-1}
+.campo.cheio,.cal.cheio{grid-column:1/-1}
 .campo label{font-size:.9rem;font-weight:600}
 .campo input,.campo select{font:inherit;font-size:16px;height:52px;padding:0 14px;border-radius:var(--r-s);border:1.5px solid var(--duna);background:#fff;color:var(--abismo);width:100%;min-width:0;-webkit-appearance:none;appearance:none}
 .campo select{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230E4D64' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center/20px;padding-right:40px}
@@ -662,9 +663,12 @@ body.mostrar-exemplos .ph-bloco{outline:2px dashed rgba(242,107,91,.55);outline-
 .erro{color:var(--coral-escuro);font-size:.92rem;font-weight:600;min-height:1.4em;margin:-6px 0 8px}
 .form .btn{width:100%;padding:0 16px}
 /* Calendário de disponibilidade */
-.ver-cal{display:inline-flex;align-items:center;gap:8px;margin:14px 0 10px;padding:0;background:none;border:0;font:inherit;font-size:.92rem;font-weight:600;color:var(--mar);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
-.ver-cal svg{width:18px;height:18px}
-.cal{margin:4px 0 12px;padding:14px;border:1.5px solid var(--duna);border-radius:var(--r-m);background:#fff}
+.campo-data{display:flex;align-items:center;gap:10px;height:52px;padding:0 14px;border-radius:var(--r-s);border:1.5px solid var(--duna);background:#fff;color:var(--abismo);font:inherit;font-size:16px;text-align:left;cursor:pointer;width:100%;min-width:0;white-space:nowrap;overflow:hidden}
+.campo-data svg{width:18px;height:18px;flex:none;color:var(--lagoa)}
+.campo-data span{overflow:hidden;text-overflow:ellipsis}
+.campo-data.vazio span{color:#8aa0aa}
+.campo-data.ativo,.campo-data:focus-visible{outline:none;border-color:var(--lagoa);box-shadow:0 0 0 3px rgba(42,155,181,.25)}
+.cal{margin:0;padding:14px;border:1.5px solid var(--duna);border-radius:var(--r-m);background:#fff}
 .cal-topo{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
 .cal-topo strong{font-size:.98rem}
 .cal-nav{width:36px;height:36px;border-radius:50%;border:0;background:var(--areia);color:var(--abismo);display:grid;place-items:center;cursor:pointer}
@@ -672,7 +676,7 @@ body.mostrar-exemplos .ph-bloco{outline:2px dashed rgba(242,107,91,.55);outline-
 .cal-nav:disabled{opacity:.35;cursor:default}
 .cal-sem,.cal-dias{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
 .cal-sem span{font-size:.72rem;font-weight:600;color:#6b8592;padding:4px 0;text-transform:uppercase}
-.cal-dias button{aspect-ratio:1;min-height:34px;border:0;border-radius:9px;background:none;font:inherit;font-size:.9rem;color:var(--abismo);cursor:pointer;padding:0}
+.cal-dias button{height:40px;border:0;border-radius:9px;background:none;font:inherit;font-size:.9rem;color:var(--abismo);cursor:pointer;padding:0}
 .cal-dias button:hover:not(:disabled){background:var(--areia)}
 .cal-dias button:disabled{color:#b9c6cc;cursor:default}
 .cal-dias button.ocupado{color:#a3b1b8;text-decoration:line-through;background:repeating-linear-gradient(135deg,transparent 0 5px,rgba(8,52,74,.06) 5px 7px)}
@@ -680,6 +684,7 @@ body.mostrar-exemplos .ph-bloco{outline:2px dashed rgba(242,107,91,.55);outline-
 .cal-dias button.ponta{background:var(--lagoa);color:#fff;font-weight:700}
 .cal-dias button:focus-visible{outline:2px solid var(--lagoa);outline-offset:1px}
 .cal-leg{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:10px 0 0;font-size:.8rem;color:#5b7784}
+.cal-ocup{display:inline-flex;align-items:center;gap:6px}
 .cal-amostra{width:14px;height:14px;border-radius:4px;background:repeating-linear-gradient(135deg,#fff 0 3px,rgba(8,52,74,.25) 3px 5px);border:1px solid var(--duna)}
 .cal-dica{margin-left:auto}
 .form-alt{margin-top:18px;text-align:center;font-size:.92rem;color:#4f6f7c;white-space:nowrap}
@@ -825,20 +830,19 @@ body.mostrar-exemplos .ph-bloco{outline:2px dashed rgba(242,107,91,.55);outline-
         <h2>Consulte as datas</h2>
         <p class="form-intro">Escolha o período e consulte a disponibilidade e valores no nosso WhatsApp.</p>
         <div class="campos">
-          <div class="campo"><label for="checkin">Check-in</label><input type="date" id="checkin" required></div>
-          <div class="campo"><label for="checkout">Check-out</label><input type="date" id="checkout" required></div>
-          <div class="campo cheio"><label for="hospedes">Hóspedes</label><select id="hospedes"></select></div>
-        </div>
-        <button type="button" class="ver-cal" id="ver-cal" aria-expanded="false" aria-controls="cal" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Ver datas disponíveis</span></button>
-        <div class="cal" id="cal" hidden>
-          <div class="cal-topo">
-            <button type="button" class="cal-nav" id="cal-ant" aria-label="Mês anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m15 6-6 6 6 6"/></svg></button>
-            <strong id="cal-mes" aria-live="polite"></strong>
-            <button type="button" class="cal-nav" id="cal-prox" aria-label="Próximo mês"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg></button>
+          <div class="campo"><label for="btn-checkin">Check-in</label><button type="button" class="campo-data vazio" id="btn-checkin" aria-controls="cal" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Escolha a data</span></button><input type="hidden" id="checkin"></div>
+          <div class="campo"><label for="btn-checkout">Check-out</label><button type="button" class="campo-data vazio" id="btn-checkout" aria-controls="cal" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Escolha a data</span></button><input type="hidden" id="checkout"></div>
+          <div class="cal cheio" id="cal" hidden>
+            <div class="cal-topo">
+              <button type="button" class="cal-nav" id="cal-ant" aria-label="Mês anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m15 6-6 6 6 6"/></svg></button>
+              <strong id="cal-mes" aria-live="polite"></strong>
+              <button type="button" class="cal-nav" id="cal-prox" aria-label="Próximo mês"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg></button>
+            </div>
+            <div class="cal-sem" id="cal-sem" aria-hidden="true"></div>
+            <div class="cal-dias" id="cal-dias"></div>
+            <p class="cal-leg"><span class="cal-ocup" id="cal-ocup" hidden><span class="cal-amostra"></span>Ocupado</span><span class="cal-dica" id="cal-dica"></span></p>
           </div>
-          <div class="cal-sem" id="cal-sem" aria-hidden="true"></div>
-          <div class="cal-dias" id="cal-dias"></div>
-          <p class="cal-leg"><span class="cal-amostra"></span>Ocupado<span class="cal-dica">Toque na entrada e depois na saída.</span></p>
+          <div class="campo cheio"><label for="hospedes">Hóspedes</label><select id="hospedes"></select></div>
         </div>
         <p class="erro" id="erro" role="alert"></p>
         <button type="submit" class="btn"><svg aria-hidden="true"><use href="#i-wa"/></svg>Consultar datas no WhatsApp</button>
@@ -1206,13 +1210,13 @@ body.mostrar-exemplos .ph-bloco{outline:2px dashed rgba(242,107,91,.55);outline-
 
   /* Consulta de datas */
   const ci = $('#checkin'), co = $('#checkout'), hs = $('#hospedes'), erro = $('#erro');
+  const btnIn = $('#btn-checkin'), btnOut = $('#btn-checkout');
   const rotHosp = {pt:['hóspede','hóspedes'], en:['guest','guests'], es:['huésped','huéspedes']}[L];
   for (let i = 1; i <= C.hospedes; i++) hs.add(new Option(`${i} ${rotHosp[i === 1 ? 0 : 1]}`, i, false, i === Math.min(2, C.hospedes)));
   const iso = d => new Date(d.getTime() - d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
   const br = s => !s ? '[data]' : L === 'en' ? new Date(s + 'T12:00').toLocaleDateString('en-US', {month:'short', day:'numeric', year:'numeric'}) : s.split('-').reverse().join('/');
+  const locale = {pt:'pt-BR', en:'en-US', es:'es'}[L];
   const hoje = new Date();
-  ci.min = iso(hoje);
-  co.min = iso(new Date(hoje.getTime() + 864e5));
   function mensagem(){
     const q = +hs.value;
     const a = br(ci.value), b = br(co.value);
@@ -1220,25 +1224,25 @@ body.mostrar-exemplos .ph-bloco{outline:2px dashed rgba(242,107,91,.55);outline-
     if (L === 'es') return `¡Hola! Me interesa reservar el apartamento en São Miguel dos Milagres del ${a} al ${b} para ${q} ${q === 1 ? 'persona' : 'personas'}.`;
     return `Olá! Tenho interesse em reservar o apartamento em São Miguel dos Milagres de ${a} a ${b} para ${q} ${q === 1 ? 'pessoa' : 'pessoas'}.`;
   }
-  function atualizar(){
-    if (ci.value) {
-      const min = new Date(ci.value + 'T12:00'); min.setDate(min.getDate() + 1);
-      co.min = iso(min);
-      if (co.value && co.value <= ci.value) co.value = '';
-    }
-    erro.textContent = '';
-  }
-  [ci, co, hs].forEach(el => el.addEventListener('change', atualizar));
-  atualizar();
-  /* Disponibilidade: datas ocupadas vindas do Booking/Airbnb (rota /api/ocupado do servidor) */
+
+  /* Calendário único de check-in/check-out, com as datas ocupadas do Booking/Airbnb (rota /api/ocupado) */
   let ocupado = [];  // [{inicio:'AAAA-MM-DD', fim:'AAAA-MM-DD'}] — "fim" é o dia de saída (livre para nova entrada)
   const noiteOcupada = d => ocupado.some(p => p.inicio <= d && d < p.fim);
   const periodoLivre = (a, b) => !ocupado.some(p => a < p.fim && p.inicio < b);
-  const somaDia = (d, n) => { const x = new Date(d + 'T12:00'); x.setDate(x.getDate() + n); return iso(x); };
-  const cal = $('#cal'), verCal = $('#ver-cal'), dias = $('#cal-dias');
-  const locale = {pt:'pt-BR', en:'en-US', es:'es'}[L];
-  let mesVisto = new Date(hoje.getFullYear(), hoje.getMonth(), 1);
+  const cal = $('#cal'), dias = $('#cal-dias');
+  const MSG_OCUPADO = 'Essas datas já estão reservadas. Escolha outro período.';
+  let modo = 'in', mesVisto = new Date(hoje.getFullYear(), hoje.getMonth(), 1);
   $('#cal-sem').innerHTML = [...Array(7)].map((_, i) => `<span>${new Date(2024, 0, 7 + i).toLocaleDateString(locale, {weekday:'narrow'})}</span>`).join('');
+  const dataCurta = d => new Date(d + 'T12:00').toLocaleDateString(locale, {weekday:'short', day:'numeric', month:'short'});
+  function mostrarCampos(){
+    [[btnIn, ci, 'in'], [btnOut, co, 'out']].forEach(([b, inp, m]) => {
+      $('span', b).textContent = inp.value ? dataCurta(inp.value) : T('Escolha a data');
+      b.classList.toggle('vazio', !inp.value);
+      b.classList.toggle('ativo', !cal.hidden && modo === m);
+      b.setAttribute('aria-expanded', !cal.hidden && modo === m);
+    });
+    $('#cal-dica').textContent = T(modo === 'in' ? 'Escolha a data de entrada.' : 'Agora escolha a data de saída.');
+  }
   function desenharCal(){
     const ano = mesVisto.getFullYear(), mes = mesVisto.getMonth();
     const nomeMes = mesVisto.toLocaleDateString(locale, {month:'long', year:'numeric'});
@@ -1247,48 +1251,59 @@ body.mostrar-exemplos .ph-bloco{outline:2px dashed rgba(242,107,91,.55);outline-
     const hojeIso = iso(hoje), total = new Date(ano, mes + 1, 0).getDate();
     let h = '<span></span>'.repeat(new Date(ano, mes, 1).getDay());
     for (let d = 1; d <= total; d++) {
-      const k = iso(new Date(ano, mes, d, 12)), cls = [];
-      if (noiteOcupada(k)) cls.push('ocupado');
+      const k = iso(new Date(ano, mes, d, 12)), cls = [], oc = noiteOcupada(k);
+      if (oc) cls.push('ocupado');
       if (k === ci.value || k === co.value) cls.push('ponta');
       else if (ci.value && co.value && k > ci.value && k < co.value) cls.push('no-periodo');
-      const rot = new Date(ano, mes, d).toLocaleDateString(locale, {day:'numeric', month:'long'}) + (noiteOcupada(k) ? ` (${T('Ocupado').toLowerCase()})` : '');
+      const rot = new Date(ano, mes, d).toLocaleDateString(locale, {day:'numeric', month:'long'}) + (oc ? ` (${T('Ocupado').toLowerCase()})` : '');
       h += `<button type="button" data-d="${k}" class="${cls.join(' ')}" ${k < hojeIso ? 'disabled' : ''} aria-label="${rot}">${d}</button>`;
     }
     dias.innerHTML = h;
+    mostrarCampos();
   }
+  function abrirCal(m){
+    modo = m;
+    const ref = (m === 'out' && (co.value || ci.value)) || ci.value;
+    if (ref) { const x = new Date(ref + 'T12:00'); mesVisto = new Date(x.getFullYear(), x.getMonth(), 1); }
+    cal.hidden = false;
+    desenharCal();
+  }
+  function fecharCal(){ cal.hidden = true; mostrarCampos(); }
+  btnIn.onclick = () => (!cal.hidden && modo === 'in') ? fecharCal() : abrirCal('in');
+  btnOut.onclick = () => (!cal.hidden && modo === 'out') ? fecharCal() : abrirCal(ci.value ? 'out' : 'in');
   dias.addEventListener('click', e => {
     const b = e.target.closest('button[data-d]'); if (!b) return;
     const d = b.dataset.d;
     erro.textContent = '';
-    if (ci.value && !co.value && d > ci.value) {
-      if (periodoLivre(ci.value, d)) co.value = d;
-      else if (!noiteOcupada(d)) { ci.value = d; co.value = ''; }  // recomeça a partir do dia livre
-      else { erro.textContent = T('Essas datas já estão reservadas. Escolha outro período.'); return; }
-    } else {
-      if (noiteOcupada(d)) { erro.textContent = T('Essas datas já estão reservadas. Escolha outro período.'); return; }
-      ci.value = d; co.value = '';
+    if (modo === 'out' && ci.value && d > ci.value) {
+      if (periodoLivre(ci.value, d)) { co.value = d; fecharCal(); btnOut.focus(); }
+      else if (!noiteOcupada(d)) { ci.value = d; co.value = ''; desenharCal(); }   // recomeça a partir do dia livre
+      else erro.textContent = T(MSG_OCUPADO);
+      return;
     }
-    atualizar(); desenharCal();
+    if (noiteOcupada(d)) { erro.textContent = T(MSG_OCUPADO); return; }
+    ci.value = d;
+    if (co.value && (co.value <= d || !periodoLivre(d, co.value))) co.value = '';
+    modo = 'out';
+    desenharCal();
   });
   $('#cal-ant').onclick = () => { mesVisto.setMonth(mesVisto.getMonth() - 1); desenharCal(); };
   $('#cal-prox').onclick = () => { mesVisto.setMonth(mesVisto.getMonth() + 1); desenharCal(); };
-  function abrirCal(abrir){
-    cal.hidden = !abrir; verCal.setAttribute('aria-expanded', abrir);
-    if (abrir) { if (ci.value) { const x = new Date(ci.value + 'T12:00'); mesVisto = new Date(x.getFullYear(), x.getMonth(), 1); } desenharCal(); }
-  }
-  verCal.onclick = () => abrirCal(cal.hidden);
-  [ci, co].forEach(el => el.addEventListener('change', () => { if (!cal.hidden) desenharCal(); }));
+  document.addEventListener('click', e => { if (!cal.hidden && !e.composedPath().some(n => n === cal || (n.classList && n.classList.contains('campo-data')))) fecharCal(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !cal.hidden) { fecharCal(); (modo === 'in' ? btnIn : btnOut).focus(); } });
+  hs.addEventListener('change', () => { erro.textContent = ''; });
+  mostrarCampos();
   fetch('/api/ocupado').then(r => r.ok ? r.json() : null).then(j => {
     if (!j || !j.fontes) return;
     ocupado = j.ocupado || [];
-    verCal.hidden = false;
+    $('#cal-ocup').hidden = false;
+    if (!cal.hidden) desenharCal();
   }).catch(() => {});
 
   $('#consulta').addEventListener('submit', e => {
     e.preventDefault();
-    if (!ci.value || !co.value) { erro.textContent = T('Escolha as datas de check-in e check-out.'); (!ci.value ? ci : co).focus(); return; }
-    if (co.value <= ci.value) { erro.textContent = T('O check-out precisa ser depois do check-in.'); co.focus(); return; }
-    if (!periodoLivre(ci.value, co.value)) { erro.textContent = T('Essas datas já estão reservadas. Escolha outro período.'); abrirCal(true); return; }
+    if (!ci.value || !co.value) { erro.textContent = T('Escolha as datas de check-in e check-out.'); abrirCal(ci.value ? 'out' : 'in'); return; }
+    if (!periodoLivre(ci.value, co.value)) { erro.textContent = T(MSG_OCUPADO); abrirCal('in'); return; }
     window.open(waLink(mensagem()), '_blank', 'noopener');
   });
 
