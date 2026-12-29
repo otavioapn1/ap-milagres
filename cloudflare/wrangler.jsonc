@@ -1,0 +1,11 @@
+// Publicação no Cloudflare. Use ./cloudflare/publicar.sh (não rode wrangler daqui direto).
+{
+  "name": "casa-ceci",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-03",
+  "assets": { "directory": "site", "binding": "ASSETS", "html_handling": "auto-trailing-slash", "not_found_handling": "404-page" },
+  "routes": [
+    { "pattern": "casacecimilagres.com", "custom_domain": true },
+    { "pattern": "www.casacecimilagres.com", "custom_domain": true }
+  ]
+}
