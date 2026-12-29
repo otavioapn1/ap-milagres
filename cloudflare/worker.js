@@ -32,11 +32,11 @@ function juntar(periodos) {
 
 async function ocupado(env, ctx) {
   const cache = caches.default;
-  const chave = new Request('https://cache.casa-ceci/api/ocupado');
+  const urls = (env.ICAL_URLS || '').split(',').map(s => s.trim()).filter(Boolean);
+  const chave = new Request(`https://cache.casa-ceci/api/ocupado/v2/${urls.length}`);
   const salvo = await cache.match(chave);
   if (salvo) return salvo;
 
-  const urls = (env.ICAL_URLS || '').split(',').map(s => s.trim()).filter(Boolean);
   const resultados = await Promise.allSettled(urls.map(u =>
     fetch(u, { headers: { 'User-Agent': 'CasaCeci-Calendario/1.0' } })
       .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
@@ -55,7 +55,7 @@ async function ocupado(env, ctx) {
       'Cache-Control': `public, max-age=${CACHE_SEGUNDOS}`
     }
   });
-  if (!corpo.falhas) ctx.waitUntil(cache.put(chave, resp.clone()));
+  if (urls.length && !corpo.falhas) ctx.waitUntil(cache.put(chave, resp.clone()));
   return resp;
 }
 
