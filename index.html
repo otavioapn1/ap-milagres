@@ -120,10 +120,10 @@ const CONFIG = {
   // Selo em destaque no topo. Para esconder, mude "ativo" para false.
   destaqueTopo: {
     ativo: true,
-    texto: "Pacote de Natal e Réveillon disponível",
-    textoCurto: "Pacote Natal e Réveillon",   // versão usada no celular, para caber em uma linha
+    texto: "Pacote de Réveillon disponível",
+    textoCurto: "Réveillon disponível",   // versão usada no celular, para caber em uma linha
     acao: "Consultar",
-    mensagem: "Olá! Tenho interesse no pacote de Natal e Réveillon no apartamento em São Miguel dos Milagres. Poderia me passar as datas e valores?"
+    mensagem: "Olá! Tenho interesse no pacote de Réveillon no apartamento em São Miguel dos Milagres. Poderia me passar as datas e valores?"
   },
 
   // Mensagem do botão "Reservar" e do botão flutuante
@@ -186,12 +186,12 @@ const TRADUCOES = {
   "Abrir menu": ["Open menu", "Abrir menú"],
 
   // Topo
-  "Pacote de Natal e Réveillon disponível": ["Christmas & New Year's package available", "Paquete de Navidad y Año Nuevo disponible"],
-  "Pacote Natal e Réveillon": ["Christmas & New Year", "Navidad y Año Nuevo"],
+  "Pacote de Réveillon disponível": ["New Year's Eve package available", "Paquete de Año Nuevo disponible"],
+  "Réveillon disponível": ["New Year's Eve available", "Año Nuevo disponible"],
   "Consultar": ["Ask us", "Consultar"],
-  "Olá! Tenho interesse no pacote de Natal e Réveillon no apartamento em São Miguel dos Milagres. Poderia me passar as datas e valores?":
-    ["Hi! I'm interested in the Christmas and New Year's package at the apartment in São Miguel dos Milagres. Could you send me the dates and prices?",
-     "¡Hola! Me interesa el paquete de Navidad y Año Nuevo en el apartamento de São Miguel dos Milagres. ¿Me podrían enviar las fechas y precios?"],
+  "Olá! Tenho interesse no pacote de Réveillon no apartamento em São Miguel dos Milagres. Poderia me passar as datas e valores?":
+    ["Hi! I'm interested in the New Year's Eve package at the apartment in São Miguel dos Milagres. Could you send me the dates and prices?",
+     "¡Hola! Me interesa el paquete de Año Nuevo en el apartamento de São Miguel dos Milagres. ¿Me podrían enviar las fechas y precios?"],
   "Olá! Vi o site do apartamento em São Miguel dos Milagres e gostaria de mais informações.":
     ["Hi! I saw the website of the apartment in São Miguel dos Milagres and would like more information.",
      "¡Hola! Vi el sitio web del apartamento en São Miguel dos Milagres y me gustaría recibir más información."],
@@ -494,7 +494,7 @@ body.mostrar-exemplos .ph-bloco{outline:2px dashed rgba(242,107,91,.55);outline-
 .idioma a:hover{background:rgba(8,52,74,.07)}
 .idioma a[aria-current]{background:rgba(242,107,91,.14);font-weight:600}
 @media (max-width:860px){.nav .idioma{margin-left:auto}.nav .idioma+.btn-sm{margin-left:0}.idioma summary{padding:0 10px}}
-@media (max-width:430px){.nav .btn-sm .txt{display:none}.nav .btn-sm{width:42px;padding:0}.idioma summary svg{display:none}.idioma summary{padding:0 12px}}
+@media (max-width:430px){.nav .btn-sm .txt{display:none}.nav .btn-sm{width:42px;padding:0;flex:none}.idioma summary svg{display:none}.idioma summary{padding:0 12px}}
 @keyframes brilho-selo{0%,100%{box-shadow:0 0 0 0 rgba(242,107,91,0),0 10px 30px -14px rgba(242,107,91,.9)}50%{box-shadow:0 0 22px 2px rgba(242,107,91,.55),0 10px 30px -14px rgba(242,107,91,.9)}}
 @keyframes onda-selo{0%{transform:scale(1);opacity:.75}70%,100%{transform:scale(1.12,1.45);opacity:0}}
 @keyframes cintilar{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.2) rotate(18deg)}}
