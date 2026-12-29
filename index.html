@@ -468,8 +468,8 @@ body.mostrar-exemplos .ph-bloco{outline:2px dashed rgba(242,107,91,.55);outline-
 @media (max-width:360px){.marca{font-size:1.12rem}.nav .btn-sm .txt{display:none}.nav .btn-sm{width:42px;padding:0}}
 
 /* ---------- Topo: o mar de verdade ---------- */
-.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;overflow:hidden;background:var(--mar) center/cover no-repeat;color:#fff}
-.hero-midia{position:absolute;inset:0;z-index:0}
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;overflow-x:clip;overflow-y:visible;background:var(--mar) center/cover no-repeat;color:#fff}
+.hero-midia{position:absolute;inset:0;z-index:0;overflow:hidden}
 .hero-midia video{width:100%;height:100%;object-fit:cover;display:block}
 .hero-midia::after{content:"";position:absolute;inset:0;background:
   linear-gradient(180deg,rgba(8,52,74,.55) 0%,rgba(8,52,74,0) 22%),
@@ -685,13 +685,21 @@ body.mostrar-exemplos .ph-bloco{outline:2px dashed rgba(242,107,91,.55);outline-
 .cal-dias button:focus-visible{outline:2px solid var(--lagoa);outline-offset:1px}
 .cal-leg{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:10px 0 0;font-size:.8rem;color:#5b7784}
 .cal-ocup{display:inline-flex;align-items:center;gap:6px}
+.cal-ocup[hidden]{display:none}
 .cal-amostra{width:14px;height:14px;border-radius:4px;background:repeating-linear-gradient(135deg,#fff 0 3px,rgba(8,52,74,.25) 3px 5px);border:1px solid var(--duna)}
 .cal-dica{margin-left:auto}
 .form-alt{margin-top:18px;text-align:center;font-size:.92rem;color:#4f6f7c;white-space:nowrap}
 @media (max-width:380px){.form-alt{font-size:.82rem}}
 @media (max-width:340px){.form-alt{font-size:.72rem}}
 .form-alt a{font-weight:600;color:var(--mar)}
-@media (max-width:420px){.campos{grid-template-columns:1fr}}
+.datas{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:16px;position:relative}
+@media (max-width:420px){.campos,.datas{grid-template-columns:1fr}}
+/* No computador o calendário abre flutuando sobre o formulário, sem empurrar o layout */
+@media (max-width:960px){.hero-ceu{align-items:flex-start}}
+@media (min-width:961px){
+  .datas .cal{position:absolute;left:0;right:0;top:calc(100% + 8px);z-index:20;box-shadow:0 28px 60px -24px rgba(8,52,74,.55)}
+  body.cal-aberto .hero-ceu{z-index:10}
+}
 
 /* Avaliações */
 .avals{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,3vw,32px)}
@@ -830,17 +838,19 @@ body.mostrar-exemplos .ph-bloco{outline:2px dashed rgba(242,107,91,.55);outline-
         <h2>Consulte as datas</h2>
         <p class="form-intro">Escolha o período e consulte a disponibilidade e valores no nosso WhatsApp.</p>
         <div class="campos">
-          <div class="campo"><label for="btn-checkin">Check-in</label><button type="button" class="campo-data vazio" id="btn-checkin" aria-controls="cal" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Escolha a data</span></button><input type="hidden" id="checkin"></div>
-          <div class="campo"><label for="btn-checkout">Check-out</label><button type="button" class="campo-data vazio" id="btn-checkout" aria-controls="cal" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Escolha a data</span></button><input type="hidden" id="checkout"></div>
-          <div class="cal cheio" id="cal" hidden>
-            <div class="cal-topo">
-              <button type="button" class="cal-nav" id="cal-ant" aria-label="Mês anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m15 6-6 6 6 6"/></svg></button>
-              <strong id="cal-mes" aria-live="polite"></strong>
-              <button type="button" class="cal-nav" id="cal-prox" aria-label="Próximo mês"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg></button>
+          <div class="datas">
+            <div class="campo"><label for="btn-checkin">Check-in</label><button type="button" class="campo-data vazio" id="btn-checkin" aria-controls="cal" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Escolha a data</span></button><input type="hidden" id="checkin"></div>
+            <div class="campo"><label for="btn-checkout">Check-out</label><button type="button" class="campo-data vazio" id="btn-checkout" aria-controls="cal" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Escolha a data</span></button><input type="hidden" id="checkout"></div>
+            <div class="cal cheio" id="cal" hidden>
+              <div class="cal-topo">
+                <button type="button" class="cal-nav" id="cal-ant" aria-label="Mês anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m15 6-6 6 6 6"/></svg></button>
+                <strong id="cal-mes" aria-live="polite"></strong>
+                <button type="button" class="cal-nav" id="cal-prox" aria-label="Próximo mês"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg></button>
+              </div>
+              <div class="cal-sem" id="cal-sem" aria-hidden="true"></div>
+              <div class="cal-dias" id="cal-dias"></div>
+              <p class="cal-leg"><span class="cal-ocup" id="cal-ocup" hidden><span class="cal-amostra"></span>Ocupado</span><span class="cal-dica" id="cal-dica"></span></p>
             </div>
-            <div class="cal-sem" id="cal-sem" aria-hidden="true"></div>
-            <div class="cal-dias" id="cal-dias"></div>
-            <p class="cal-leg"><span class="cal-ocup" id="cal-ocup" hidden><span class="cal-amostra"></span>Ocupado</span><span class="cal-dica" id="cal-dica"></span></p>
           </div>
           <div class="campo cheio"><label for="hospedes">Hóspedes</label><select id="hospedes"></select></div>
         </div>
@@ -1266,9 +1276,10 @@ body.mostrar-exemplos .ph-bloco{outline:2px dashed rgba(242,107,91,.55);outline-
     const ref = (m === 'out' && (co.value || ci.value)) || ci.value;
     if (ref) { const x = new Date(ref + 'T12:00'); mesVisto = new Date(x.getFullYear(), x.getMonth(), 1); }
     cal.hidden = false;
+    document.body.classList.add('cal-aberto');
     desenharCal();
   }
-  function fecharCal(){ cal.hidden = true; mostrarCampos(); }
+  function fecharCal(){ cal.hidden = true; document.body.classList.remove('cal-aberto'); mostrarCampos(); }
   btnIn.onclick = () => (!cal.hidden && modo === 'in') ? fecharCal() : abrirCal('in');
   btnOut.onclick = () => (!cal.hidden && modo === 'out') ? fecharCal() : abrirCal(ci.value ? 'out' : 'in');
   dias.addEventListener('click', e => {
