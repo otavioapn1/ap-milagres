@@ -1261,12 +1261,15 @@ body.mostrar-exemplos .ph-bloco{outline:2px dashed rgba(242,107,91,.55);outline-
     const hojeIso = iso(hoje), total = new Date(ano, mes + 1, 0).getDate();
     let h = '<span></span>'.repeat(new Date(ano, mes, 1).getDay());
     for (let d = 1; d <= total; d++) {
-      const k = iso(new Date(ano, mes, d, 12)), cls = [], oc = noiteOcupada(k);
+      const k = iso(new Date(ano, mes, d, 12)), cls = [];
+      // o dia em que outro hóspede chega ainda serve como saída; fora isso, dia ocupado não é clicável
+      const serveSaida = ci.value && k > ci.value && periodoLivre(ci.value, k) && (modo === 'out' || k === co.value);
+      const oc = noiteOcupada(k) && !serveSaida;
       if (oc) cls.push('ocupado');
       if (k === ci.value || k === co.value) cls.push('ponta');
       else if (ci.value && co.value && k > ci.value && k < co.value) cls.push('no-periodo');
       const rot = new Date(ano, mes, d).toLocaleDateString(locale, {day:'numeric', month:'long'}) + (oc ? ` (${T('Ocupado').toLowerCase()})` : '');
-      h += `<button type="button" data-d="${k}" class="${cls.join(' ')}" ${k < hojeIso ? 'disabled' : ''} aria-label="${rot}">${d}</button>`;
+      h += `<button type="button" data-d="${k}" class="${cls.join(' ')}" ${k < hojeIso || oc || (modo === 'in' && noiteOcupada(k)) ? 'disabled' : ''} aria-label="${rot}">${d}</button>`;
     }
     dias.innerHTML = h;
     mostrarCampos();
